@@ -169,3 +169,1961 @@ RandomForest              1.0         1.0            1.0       1.0      1.0     
 2026-06-18 11:25:47 | SleepSense | INFO |   Launch dashboard: streamlit run dashboard/app.py
 2026-06-18 11:25:47 | SleepSense | INFO | ============================================================
 
+2026-06-30 09:56:08 | SleepSense | INFO | 
+============================================================
+2026-06-30 09:56:08 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-06-30 09:56:08 | SleepSense | INFO |   Mode: SYNTHETIC
+2026-06-30 09:56:08 | SleepSense | INFO | ============================================================
+2026-06-30 09:56:08 | SleepSense | INFO | 
+============================================================
+2026-06-30 09:56:08 | SleepSense | INFO |   Stages 1-3: Data Loading & Feature Extraction
+2026-06-30 09:56:08 | SleepSense | INFO | ============================================================
+2026-06-30 09:56:08 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-06-30 09:56:08 | SleepSense | INFO | 
+Dataset ready: 8,000 epochs × 97 features
+2026-06-30 09:56:08 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-30 09:56:08 | SleepSense | INFO | 
+============================================================
+2026-06-30 09:56:08 | SleepSense | INFO |   Stage 4: Classification
+2026-06-30 09:56:08 | SleepSense | INFO | ============================================================
+2026-06-30 09:56:08 | SleepSense | INFO | Data split (grouped by subject) → Train: 6400 epochs (8 subjects) | Test: 1600 epochs (2 subjects) | Features: 97
+2026-06-30 09:56:09 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-06-30 09:56:09 | SleepSense | INFO | 
+Training LogisticRegression...
+2026-06-30 09:56:09 | SleepSense | INFO | 
+[LogisticRegression] ROC-AUC: 0.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-30 09:56:09 | SleepSense | INFO | Saved LogisticRegression → models\saved\logisticregression_model.pkl
+2026-06-30 09:56:09 | SleepSense | INFO | 
+Training RandomForest...
+2026-06-30 09:56:10 | SleepSense | INFO | 
+[RandomForest] ROC-AUC: 0.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-30 09:56:10 | SleepSense | INFO | Saved RandomForest → models\saved\randomforest_model.pkl
+2026-06-30 09:56:10 | SleepSense | INFO | 
+Training XGBoost...
+2026-06-30 09:56:15 | SleepSense | INFO | 
+[XGBoost] ROC-AUC: 0.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-30 09:56:15 | SleepSense | INFO | Saved XGBoost → models\saved\xgboost_model.pkl
+2026-06-30 09:56:15 | SleepSense | INFO | 
+Training LightGBM...
+2026-06-30 09:56:19 | SleepSense | INFO | 
+[LightGBM] ROC-AUC: 0.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-30 09:56:19 | SleepSense | INFO | Saved LightGBM → models\saved\lightgbm_model.pkl
+2026-06-30 09:56:19 | SleepSense | INFO | 
+--- Deep Learning Models ---
+2026-06-30 09:56:19 | SleepSense | INFO | 
+Training CNN1D...
+2026-06-30 09:56:24 | SleepSense | INFO | [CNN1D] Epoch 001/50 | Train Loss: 0.9956 Acc: 0.5526 | Val Loss: 0.5945 Acc: 0.7344
+2026-06-30 09:56:48 | SleepSense | INFO | [CNN1D] Epoch 010/50 | Train Loss: 0.4044 Acc: 0.7809 | Val Loss: 0.4001 Acc: 0.7781
+2026-06-30 09:57:32 | SleepSense | INFO | [CNN1D] Epoch 020/50 | Train Loss: 0.3943 Acc: 0.7855 | Val Loss: 0.4193 Acc: 0.7708
+2026-06-30 10:05:06 | SleepSense | INFO | 
+============================================================
+2026-06-30 10:05:06 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-06-30 10:05:06 | SleepSense | INFO |   Mode: SYNTHETIC
+2026-06-30 10:05:06 | SleepSense | INFO | ============================================================
+2026-06-30 10:05:06 | SleepSense | INFO | 
+============================================================
+2026-06-30 10:05:06 | SleepSense | INFO |   Stages 1-3: Data Loading & Feature Extraction
+2026-06-30 10:05:06 | SleepSense | INFO | ============================================================
+2026-06-30 10:05:06 | SleepSense | INFO | No existing data found — generating synthetic data...
+2026-06-30 10:05:06 | SleepSense | INFO | ============================================================
+2026-06-30 10:05:06 | SleepSense | INFO |   SleepSense — Synthetic Data Generator
+2026-06-30 10:05:06 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-06-30 10:05:06 | SleepSense | INFO | ============================================================
+2026-06-30 10:05:06 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-06-30 10:05:10 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-06-30 10:05:20 | SleepSense | INFO | [Subject 00] Features: 102 cols | Saved → subject_00_features.parquet
+2026-06-30 10:05:20 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-06-30 10:05:20 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-06-30 10:05:31 | SleepSense | INFO | [Subject 01] Features: 102 cols | Saved → subject_01_features.parquet
+2026-06-30 10:05:31 | SleepSense | INFO | 
+[Subject 02] Generating synthetic data...
+2026-06-30 10:05:32 | SleepSense | INFO | [Subject 02] AHI=32.7 | Severity=Severe
+2026-06-30 10:05:41 | SleepSense | INFO | [Subject 02] Features: 102 cols | Saved → subject_02_features.parquet
+2026-06-30 10:05:41 | SleepSense | INFO | 
+[Subject 03] Generating synthetic data...
+2026-06-30 10:05:42 | SleepSense | INFO | [Subject 03] AHI=2.5 | Severity=None
+2026-06-30 10:05:52 | SleepSense | INFO | [Subject 03] Features: 102 cols | Saved → subject_03_features.parquet
+2026-06-30 10:05:52 | SleepSense | INFO | 
+[Subject 04] Generating synthetic data...
+2026-06-30 10:05:52 | SleepSense | INFO | [Subject 04] AHI=18.9 | Severity=Moderate
+2026-06-30 10:06:02 | SleepSense | INFO | [Subject 04] Features: 102 cols | Saved → subject_04_features.parquet
+2026-06-30 10:06:02 | SleepSense | INFO | 
+[Subject 05] Generating synthetic data...
+2026-06-30 10:06:03 | SleepSense | INFO | [Subject 05] AHI=13.2 | Severity=Mild
+2026-06-30 10:06:13 | SleepSense | INFO | [Subject 05] Features: 102 cols | Saved → subject_05_features.parquet
+2026-06-30 10:06:13 | SleepSense | INFO | 
+[Subject 06] Generating synthetic data...
+2026-06-30 10:06:14 | SleepSense | INFO | [Subject 06] AHI=2.3 | Severity=None
+2026-06-30 10:06:53 | SleepSense | INFO | [Subject 06] Features: 102 cols | Saved → subject_06_features.parquet
+2026-06-30 10:06:53 | SleepSense | INFO | 
+[Subject 07] Generating synthetic data...
+2026-06-30 10:06:56 | SleepSense | INFO | [Subject 07] AHI=5.2 | Severity=Mild
+2026-06-30 10:07:36 | SleepSense | INFO | [Subject 07] Features: 102 cols | Saved → subject_07_features.parquet
+2026-06-30 10:07:36 | SleepSense | INFO | 
+[Subject 08] Generating synthetic data...
+2026-06-30 10:07:39 | SleepSense | INFO | [Subject 08] AHI=10.7 | Severity=Mild
+2026-06-30 10:08:19 | SleepSense | INFO | [Subject 08] Features: 102 cols | Saved → subject_08_features.parquet
+2026-06-30 10:08:19 | SleepSense | INFO | 
+[Subject 09] Generating synthetic data...
+2026-06-30 10:08:23 | SleepSense | INFO | [Subject 09] AHI=3.1 | Severity=None
+2026-06-30 10:09:02 | SleepSense | INFO | [Subject 09] Features: 102 cols | Saved → subject_09_features.parquet
+2026-06-30 10:09:02 | SleepSense | INFO | 
+Combining all subjects...
+2026-06-30 10:09:02 | SleepSense | INFO | 
+============================================================
+2026-06-30 10:09:02 | SleepSense | INFO |   Synthetic Data Generation Complete!
+2026-06-30 10:09:02 | SleepSense | INFO |   Total epochs: 8,000
+2026-06-30 10:09:02 | SleepSense | INFO |   Features per epoch: 96
+2026-06-30 10:09:02 | SleepSense | INFO |   Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-30 10:09:02 | SleepSense | INFO |   Anomalous epochs: 2,272
+2026-06-30 10:09:02 | SleepSense | INFO |   Saved to: data\features
+2026-06-30 10:09:02 | SleepSense | INFO | ============================================================
+2026-06-30 10:09:02 | SleepSense | INFO | 
+Dataset ready: 8,000 epochs × 97 features
+2026-06-30 10:09:02 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-30 10:09:02 | SleepSense | INFO | 
+============================================================
+2026-06-30 10:09:02 | SleepSense | INFO |   Stage 4: Classification
+2026-06-30 10:09:02 | SleepSense | INFO | ============================================================
+2026-06-30 10:09:03 | SleepSense | WARNING | Could not find a grouped split covering all classes in both train and test after 50 attempts — falling back to the last attempted split. Metrics for missing classes will be NaN/undefined. Consider using cross_validate_grouped() instead, or generating more synthetic subjects.
+2026-06-30 10:09:03 | SleepSense | INFO | Data split (grouped by subject) → Train: 6400 epochs (8 subjects) | Test: 1600 epochs (2 subjects) | Features: 97
+2026-06-30 10:09:04 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-06-30 10:09:04 | SleepSense | INFO | 
+Training LogisticRegression...
+2026-06-30 10:09:07 | SleepSense | WARNING | [LogisticRegression] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 10:09:07 | SleepSense | INFO | 
+[LogisticRegression] ROC-AUC: nan | F1-macro: 0.3405 | Acc: 0.5050
+2026-06-30 10:09:07 | SleepSense | INFO | Saved LogisticRegression → models\saved\logisticregression_model.pkl
+2026-06-30 10:09:07 | SleepSense | INFO | 
+Training RandomForest...
+2026-06-30 10:09:12 | SleepSense | WARNING | [RandomForest] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 10:09:12 | SleepSense | INFO | 
+[RandomForest] ROC-AUC: nan | F1-macro: 0.3933 | Acc: 0.5437
+2026-06-30 10:09:12 | SleepSense | INFO | Saved RandomForest → models\saved\randomforest_model.pkl
+2026-06-30 10:09:12 | SleepSense | INFO | 
+Training XGBoost...
+2026-06-30 10:09:26 | SleepSense | WARNING | [XGBoost] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 10:09:26 | SleepSense | INFO | 
+[XGBoost] ROC-AUC: nan | F1-macro: 0.2366 | Acc: 0.4238
+2026-06-30 10:09:26 | SleepSense | INFO | Saved XGBoost → models\saved\xgboost_model.pkl
+2026-06-30 10:09:26 | SleepSense | INFO | 
+Training LightGBM...
+2026-06-30 10:09:40 | SleepSense | WARNING | [LightGBM] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 10:09:40 | SleepSense | INFO | 
+[LightGBM] ROC-AUC: nan | F1-macro: 0.2116 | Acc: 0.3669
+2026-06-30 10:09:40 | SleepSense | INFO | Saved LightGBM → models\saved\lightgbm_model.pkl
+2026-06-30 10:09:41 | SleepSense | INFO | 
+--- Deep Learning Models ---
+2026-06-30 10:09:41 | SleepSense | INFO | 
+Training CNN1D...
+2026-06-30 10:09:53 | SleepSense | INFO | [CNN1D] Epoch 001/50 | Train Loss: 1.0260 Acc: 0.5625 | Val Loss: 0.8480 Acc: 0.6146
+2026-06-30 10:10:14 | SleepSense | INFO | [CNN1D] Epoch 010/50 | Train Loss: 0.5407 Acc: 0.7149 | Val Loss: 0.5111 Acc: 0.7229
+2026-06-30 10:10:39 | SleepSense | INFO | [CNN1D] Epoch 020/50 | Train Loss: 0.5079 Acc: 0.7173 | Val Loss: 0.4891 Acc: 0.7281
+2026-06-30 22:17:46 | SleepSense | INFO | 
+============================================================
+2026-06-30 22:17:46 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-06-30 22:17:46 | SleepSense | INFO |   Mode: REAL
+2026-06-30 22:17:46 | SleepSense | INFO | ============================================================
+2026-06-30 22:17:46 | SleepSense | INFO | 
+============================================================
+2026-06-30 22:17:46 | SleepSense | INFO |   Stages 1-3: Data Loading & Feature Extraction
+2026-06-30 22:17:46 | SleepSense | INFO | ============================================================
+2026-06-30 22:17:46 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-06-30 22:17:46 | SleepSense | INFO | 
+Dataset ready: 8,000 epochs × 97 features
+2026-06-30 22:17:46 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-30 22:17:46 | SleepSense | INFO | 
+============================================================
+2026-06-30 22:17:46 | SleepSense | INFO |   Stage 4: Classification
+2026-06-30 22:17:46 | SleepSense | INFO | ============================================================
+2026-06-30 22:17:46 | SleepSense | WARNING | Could not find a grouped split covering all classes in both train and test after 50 attempts — falling back to the last attempted split. Metrics for missing classes will be NaN/undefined. Consider using cross_validate_grouped() instead, or generating more synthetic subjects.
+2026-06-30 22:17:46 | SleepSense | INFO | Data split (grouped by subject) → Train: 6400 epochs (8 subjects) | Test: 1600 epochs (2 subjects) | Features: 97
+2026-06-30 22:17:47 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-06-30 22:17:47 | SleepSense | INFO | 
+Training LogisticRegression...
+2026-06-30 22:17:48 | SleepSense | WARNING | [LogisticRegression] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 22:17:48 | SleepSense | INFO | 
+[LogisticRegression] ROC-AUC: nan | F1-macro: 0.3405 | Acc: 0.5050
+2026-06-30 22:17:48 | SleepSense | INFO | Saved LogisticRegression → models\saved\logisticregression_model.pkl
+2026-06-30 22:17:48 | SleepSense | INFO | 
+Training RandomForest...
+2026-06-30 22:17:49 | SleepSense | WARNING | [RandomForest] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 22:17:49 | SleepSense | INFO | 
+[RandomForest] ROC-AUC: nan | F1-macro: 0.3933 | Acc: 0.5437
+2026-06-30 22:17:49 | SleepSense | INFO | Saved RandomForest → models\saved\randomforest_model.pkl
+2026-06-30 22:17:49 | SleepSense | INFO | 
+Training XGBoost...
+2026-06-30 22:17:52 | SleepSense | WARNING | [XGBoost] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 22:17:52 | SleepSense | INFO | 
+[XGBoost] ROC-AUC: nan | F1-macro: 0.2366 | Acc: 0.4238
+2026-06-30 22:17:52 | SleepSense | INFO | Saved XGBoost → models\saved\xgboost_model.pkl
+2026-06-30 22:17:52 | SleepSense | INFO | 
+Training LightGBM...
+2026-06-30 22:17:54 | SleepSense | WARNING | [LightGBM] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-06-30 22:17:54 | SleepSense | INFO | 
+[LightGBM] ROC-AUC: nan | F1-macro: 0.2116 | Acc: 0.3669
+2026-06-30 22:17:54 | SleepSense | INFO | Saved LightGBM → models\saved\lightgbm_model.pkl
+2026-06-30 22:17:54 | SleepSense | INFO | 
+--- Deep Learning Models ---
+2026-06-30 22:17:54 | SleepSense | INFO | 
+Training CNN1D...
+2026-06-30 22:17:57 | SleepSense | INFO | [CNN1D] Epoch 001/50 | Train Loss: 1.0260 Acc: 0.5625 | Val Loss: 0.8480 Acc: 0.6146
+2026-06-30 22:18:10 | SleepSense | INFO | [CNN1D] Epoch 010/50 | Train Loss: 0.5407 Acc: 0.7149 | Val Loss: 0.5111 Acc: 0.7229
+2026-06-30 22:19:20 | SleepSense | INFO | [CNN1D] Epoch 020/50 | Train Loss: 0.5079 Acc: 0.7173 | Val Loss: 0.4891 Acc: 0.7281
+2026-07-01 10:13:03 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:13:03 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 10:13:03 | SleepSense | INFO |   Mode: REAL
+2026-07-01 10:13:03 | SleepSense | INFO | ============================================================
+2026-07-01 10:13:03 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:13:03 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 10:13:03 | SleepSense | INFO | ============================================================
+2026-07-01 10:13:03 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-07-01 10:13:04 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 10:13:04 | SleepSense | INFO | Subjects: 10
+2026-07-01 10:13:04 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:13:04 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:13:04 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 10:13:04 | SleepSense | INFO | ============================================================
+2026-07-01 10:13:04 | SleepSense | INFO | 
+--- Subject-Grouped Cross-Validation (primary evaluation) ---
+2026-07-01 10:13:04 | SleepSense | INFO |     Guarantees no subject leakage across folds, and all
+2026-07-01 10:13:04 | SleepSense | INFO |     severity classes appear across folds even with 8 subjects.
+2026-07-01 10:13:04 | SleepSense | INFO |     10 subjects → 5-fold grouped CV
+2026-07-01 10:13:04 | SleepSense | INFO | 
+  CV: LogisticRegression
+2026-07-01 10:13:05 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:05 | SleepSense | WARNING |   Fold 1 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:05 | SleepSense | INFO |   [LogisticRegression] Fold 1/5: Acc=0.5000 | F1=0.3333 | train_subj=8 val_subj=2
+2026-07-01 10:13:06 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:06 | SleepSense | WARNING |   Fold 2 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:06 | SleepSense | INFO |   [LogisticRegression] Fold 2/5: Acc=0.9950 | F1=0.6650 | train_subj=8 val_subj=2
+2026-07-01 10:13:15 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:16 | SleepSense | WARNING |   Fold 3 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:16 | SleepSense | INFO |   [LogisticRegression] Fold 3/5: Acc=0.5425 | F1=0.2925 | train_subj=8 val_subj=2
+2026-07-01 10:13:16 | SleepSense | INFO | SMOTE: 6400 → 6400 samples | Class dist: [1600 1600 1600 1600]
+2026-07-01 10:13:17 | SleepSense | WARNING |   Fold 4 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:17 | SleepSense | INFO |   [LogisticRegression] Fold 4/5: Acc=0.5112 | F1=0.3599 | train_subj=8 val_subj=2
+2026-07-01 10:13:17 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:18 | SleepSense | WARNING |   Fold 5 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:18 | SleepSense | INFO |   [LogisticRegression] Fold 5/5: Acc=0.5663 | F1=0.4113 | train_subj=8 val_subj=2
+2026-07-01 10:13:19 | SleepSense | INFO | [LogisticRegression] Grouped CV → F1: 0.4124 ± 0.1321 | AUC: nan ± nan
+2026-07-01 10:13:20 | SleepSense | INFO | 
+  CV: RandomForest
+2026-07-01 10:13:22 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:24 | SleepSense | WARNING |   Fold 1 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:24 | SleepSense | INFO |   [RandomForest] Fold 1/5: Acc=0.1212 | F1=0.1175 | train_subj=8 val_subj=2
+2026-07-01 10:13:24 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:25 | SleepSense | WARNING |   Fold 2 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:25 | SleepSense | INFO |   [RandomForest] Fold 2/5: Acc=0.5000 | F1=0.3333 | train_subj=8 val_subj=2
+2026-07-01 10:13:25 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:26 | SleepSense | WARNING |   Fold 3 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:26 | SleepSense | INFO |   [RandomForest] Fold 3/5: Acc=0.0775 | F1=0.0674 | train_subj=8 val_subj=2
+2026-07-01 10:13:26 | SleepSense | INFO | SMOTE: 6400 → 6400 samples | Class dist: [1600 1600 1600 1600]
+2026-07-01 10:13:27 | SleepSense | WARNING |   Fold 4 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:27 | SleepSense | INFO |   [RandomForest] Fold 4/5: Acc=0.9706 | F1=0.9706 | train_subj=8 val_subj=2
+2026-07-01 10:13:28 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:29 | SleepSense | WARNING |   Fold 5 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:29 | SleepSense | INFO |   [RandomForest] Fold 5/5: Acc=0.6000 | F1=0.4815 | train_subj=8 val_subj=2
+2026-07-01 10:13:29 | SleepSense | INFO | [RandomForest] Grouped CV → F1: 0.3941 ± 0.3246 | AUC: nan ± nan
+2026-07-01 10:13:29 | SleepSense | INFO | 
+  CV: XGBoost
+2026-07-01 10:13:29 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:34 | SleepSense | WARNING |   Fold 1 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:34 | SleepSense | INFO |   [XGBoost] Fold 1/5: Acc=0.0325 | F1=0.0248 | train_subj=8 val_subj=2
+2026-07-01 10:13:34 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:38 | SleepSense | WARNING |   Fold 2 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:38 | SleepSense | INFO |   [XGBoost] Fold 2/5: Acc=0.5000 | F1=0.3333 | train_subj=8 val_subj=2
+2026-07-01 10:13:38 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:42 | SleepSense | WARNING |   Fold 3 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:42 | SleepSense | INFO |   [XGBoost] Fold 3/5: Acc=0.3906 | F1=0.2193 | train_subj=8 val_subj=2
+2026-07-01 10:13:42 | SleepSense | INFO | SMOTE: 6400 → 6400 samples | Class dist: [1600 1600 1600 1600]
+2026-07-01 10:13:46 | SleepSense | WARNING |   Fold 4 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:46 | SleepSense | INFO |   [XGBoost] Fold 4/5: Acc=0.9688 | F1=0.9687 | train_subj=8 val_subj=2
+2026-07-01 10:13:46 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:50 | SleepSense | WARNING |   Fold 5 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:50 | SleepSense | INFO |   [XGBoost] Fold 5/5: Acc=0.9587 | F1=0.6449 | train_subj=8 val_subj=2
+2026-07-01 10:13:50 | SleepSense | INFO | [XGBoost] Grouped CV → F1: 0.4382 ± 0.3329 | AUC: nan ± nan
+2026-07-01 10:13:50 | SleepSense | INFO | 
+  CV: LightGBM
+2026-07-01 10:13:51 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:13:59 | SleepSense | WARNING |   Fold 1 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:13:59 | SleepSense | INFO |   [LightGBM] Fold 1/5: Acc=0.0369 | F1=0.0241 | train_subj=8 val_subj=2
+2026-07-01 10:14:00 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:14:13 | SleepSense | WARNING |   Fold 2 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:14:13 | SleepSense | INFO |   [LightGBM] Fold 2/5: Acc=0.5000 | F1=0.3333 | train_subj=8 val_subj=2
+2026-07-01 10:14:14 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:14:28 | SleepSense | WARNING |   Fold 3 AUC failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:14:28 | SleepSense | INFO |   [LightGBM] Fold 3/5: Acc=0.1419 | F1=0.1110 | train_subj=8 val_subj=2
+2026-07-01 10:14:28 | SleepSense | INFO | SMOTE: 6400 → 6400 samples | Class dist: [1600 1600 1600 1600]
+2026-07-01 10:16:28 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:16:28 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 10:16:28 | SleepSense | INFO |   Mode: REAL
+2026-07-01 10:16:28 | SleepSense | INFO | ============================================================
+2026-07-01 10:16:28 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:16:28 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 10:16:28 | SleepSense | INFO | ============================================================
+2026-07-01 10:16:28 | SleepSense | INFO | Real mode: loading UCDDB subjects from data/raw...
+2026-07-01 10:16:29 | SleepSense | INFO | Discovered 8 complete UCDDB subjects in data/raw: ['002', '003', '005', '006', '007', '008', '009', '010']
+2026-07-01 10:16:34 | SleepSense | INFO | Loaded ucddb002.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.24h | Fs: 128.0Hz
+2026-07-01 10:16:34 | SleepSense | INFO | [Subject 002] AHI=23.7 (Moderate) | 124 apnea/hypopnea events | 5.22h sleep
+2026-07-01 10:16:34 | SleepSense | INFO | [Subject 002] Starting preprocessing...
+2026-07-01 10:16:35 | SleepSense | INFO | Segmented 9 channels → 749 epochs each
+2026-07-01 10:16:36 | SleepSense | INFO | Artifacts: 36/749 epochs (4.8%)
+2026-07-01 10:16:36 | SleepSense | INFO | [Subject 002] 749 epochs | 713 good (95.2%)
+2026-07-01 10:16:36 | SleepSense | INFO | [Subject 002] Extracting features for 749 epochs...
+2026-07-01 10:16:36 | SleepSense | ERROR | Failed processing subject ucddb002: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:16:50 | SleepSense | INFO | Loaded ucddb003.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.36h | Fs: 128.0Hz
+2026-07-01 10:16:50 | SleepSense | INFO | [Subject 003] AHI=51.3 (Severe) | 305 apnea/hypopnea events | 5.95h sleep
+2026-07-01 10:16:50 | SleepSense | INFO | [Subject 003] Starting preprocessing...
+2026-07-01 10:16:52 | SleepSense | INFO | Segmented 9 channels → 882 epochs each
+2026-07-01 10:16:52 | SleepSense | INFO | Artifacts: 37/882 epochs (4.2%)
+2026-07-01 10:16:52 | SleepSense | INFO | [Subject 003] 882 epochs | 845 good (95.8%)
+2026-07-01 10:16:52 | SleepSense | INFO | [Subject 003] Extracting features for 882 epochs...
+2026-07-01 10:16:52 | SleepSense | ERROR | Failed processing subject ucddb003: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:00 | SleepSense | INFO | Loaded ucddb005.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.89h | Fs: 128.0Hz
+2026-07-01 10:17:00 | SleepSense | INFO | [Subject 005] AHI=13.2 (Mild) | 57 apnea/hypopnea events | 4.31h sleep
+2026-07-01 10:17:00 | SleepSense | INFO | [Subject 005] Starting preprocessing...
+2026-07-01 10:17:02 | SleepSense | INFO | Segmented 9 channels → 826 epochs each
+2026-07-01 10:17:02 | SleepSense | INFO | Artifacts: 41/826 epochs (5.0%)
+2026-07-01 10:17:02 | SleepSense | INFO | [Subject 005] 826 epochs | 785 good (95.0%)
+2026-07-01 10:17:02 | SleepSense | INFO | [Subject 005] Extracting features for 826 epochs...
+2026-07-01 10:17:02 | SleepSense | ERROR | Failed processing subject ucddb005: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:11 | SleepSense | INFO | Loaded ucddb006.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.74h | Fs: 128.0Hz
+2026-07-01 10:17:11 | SleepSense | INFO | [Subject 006] AHI=31.3 (Severe) | 187 apnea/hypopnea events | 5.97h sleep
+2026-07-01 10:17:11 | SleepSense | INFO | [Subject 006] Starting preprocessing...
+2026-07-01 10:17:13 | SleepSense | INFO | Segmented 9 channels → 808 epochs each
+2026-07-01 10:17:13 | SleepSense | INFO | Artifacts: 37/808 epochs (4.6%)
+2026-07-01 10:17:13 | SleepSense | INFO | [Subject 006] 808 epochs | 771 good (95.4%)
+2026-07-01 10:17:13 | SleepSense | INFO | [Subject 006] Extracting features for 808 epochs...
+2026-07-01 10:17:13 | SleepSense | ERROR | Failed processing subject ucddb006: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:26 | SleepSense | INFO | Loaded ucddb007.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.78h | Fs: 128.0Hz
+2026-07-01 10:17:26 | SleepSense | INFO | [Subject 007] AHI=12.0 (Mild) | 73 apnea/hypopnea events | 6.08h sleep
+2026-07-01 10:17:26 | SleepSense | INFO | [Subject 007] Starting preprocessing...
+2026-07-01 10:17:28 | SleepSense | INFO | Segmented 9 channels → 813 epochs each
+2026-07-01 10:17:28 | SleepSense | INFO | Artifacts: 0/813 epochs (0.0%)
+2026-07-01 10:17:28 | SleepSense | INFO | [Subject 007] 813 epochs | 813 good (100.0%)
+2026-07-01 10:17:28 | SleepSense | INFO | [Subject 007] Extracting features for 813 epochs...
+2026-07-01 10:17:28 | SleepSense | ERROR | Failed processing subject ucddb007: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:36 | SleepSense | INFO | Loaded ucddb008.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.40h | Fs: 128.0Hz
+2026-07-01 10:17:36 | SleepSense | INFO | [Subject 008] AHI=4.6 (None) | 19 apnea/hypopnea events | 4.12h sleep
+2026-07-01 10:17:37 | SleepSense | INFO | [Subject 008] Starting preprocessing...
+2026-07-01 10:17:38 | SleepSense | INFO | Segmented 9 channels → 768 epochs each
+2026-07-01 10:17:38 | SleepSense | INFO | Artifacts: 66/768 epochs (8.6%)
+2026-07-01 10:17:39 | SleepSense | INFO | [Subject 008] 768 epochs | 702 good (91.4%)
+2026-07-01 10:17:39 | SleepSense | INFO | [Subject 008] Extracting features for 768 epochs...
+2026-07-01 10:17:39 | SleepSense | ERROR | Failed processing subject ucddb008: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:45 | SleepSense | INFO | Loaded ucddb009.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.71h | Fs: 128.0Hz
+2026-07-01 10:17:45 | SleepSense | INFO | [Subject 009] AHI=12.4 (Mild) | 76 apnea/hypopnea events | 6.12h sleep
+2026-07-01 10:17:46 | SleepSense | INFO | [Subject 009] Starting preprocessing...
+2026-07-01 10:17:47 | SleepSense | INFO | Segmented 9 channels → 925 epochs each
+2026-07-01 10:17:48 | SleepSense | INFO | Artifacts: 8/925 epochs (0.9%)
+2026-07-01 10:17:48 | SleepSense | INFO | [Subject 009] 925 epochs | 917 good (99.1%)
+2026-07-01 10:17:48 | SleepSense | INFO | [Subject 009] Extracting features for 925 epochs...
+2026-07-01 10:17:48 | SleepSense | ERROR | Failed processing subject ucddb009: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:17:57 | SleepSense | INFO | Loaded ucddb010.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.56h | Fs: 128.0Hz
+2026-07-01 10:17:57 | SleepSense | INFO | [Subject 010] AHI=33.6 (Severe) | 233 apnea/hypopnea events | 6.94h sleep
+2026-07-01 10:17:57 | SleepSense | INFO | [Subject 010] Starting preprocessing...
+2026-07-01 10:17:59 | SleepSense | INFO | Segmented 9 channels → 907 epochs each
+2026-07-01 10:17:59 | SleepSense | INFO | Artifacts: 0/907 epochs (0.0%)
+2026-07-01 10:17:59 | SleepSense | INFO | [Subject 010] 907 epochs | 907 good (100.0%)
+2026-07-01 10:17:59 | SleepSense | INFO | [Subject 010] Extracting features for 907 epochs...
+2026-07-01 10:17:59 | SleepSense | ERROR | Failed processing subject ucddb010: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:18:00 | SleepSense | ERROR | No subjects processed — falling back to synthetic data.
+2026-07-01 10:18:00 | SleepSense | INFO | ============================================================
+2026-07-01 10:18:00 | SleepSense | INFO |   SleepSense — Synthetic Data Generator
+2026-07-01 10:18:00 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-07-01 10:18:00 | SleepSense | INFO | ============================================================
+2026-07-01 10:18:00 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-07-01 10:18:00 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-07-01 10:18:11 | SleepSense | INFO | [Subject 00] Features: 102 cols | Saved → subject_00_features.parquet
+2026-07-01 10:18:11 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-07-01 10:18:12 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-07-01 10:18:23 | SleepSense | INFO | [Subject 01] Features: 102 cols | Saved → subject_01_features.parquet
+2026-07-01 10:18:23 | SleepSense | INFO | 
+[Subject 02] Generating synthetic data...
+2026-07-01 10:18:23 | SleepSense | INFO | [Subject 02] AHI=32.7 | Severity=Severe
+2026-07-01 10:18:34 | SleepSense | INFO | [Subject 02] Features: 102 cols | Saved → subject_02_features.parquet
+2026-07-01 10:18:34 | SleepSense | INFO | 
+[Subject 03] Generating synthetic data...
+2026-07-01 10:18:35 | SleepSense | INFO | [Subject 03] AHI=2.5 | Severity=None
+2026-07-01 10:18:45 | SleepSense | INFO | [Subject 03] Features: 102 cols | Saved → subject_03_features.parquet
+2026-07-01 10:18:45 | SleepSense | INFO | 
+[Subject 04] Generating synthetic data...
+2026-07-01 10:18:46 | SleepSense | INFO | [Subject 04] AHI=18.9 | Severity=Moderate
+2026-07-01 10:18:56 | SleepSense | INFO | [Subject 04] Features: 102 cols | Saved → subject_04_features.parquet
+2026-07-01 10:18:56 | SleepSense | INFO | 
+[Subject 05] Generating synthetic data...
+2026-07-01 10:18:57 | SleepSense | INFO | [Subject 05] AHI=13.2 | Severity=Mild
+2026-07-01 10:19:07 | SleepSense | INFO | [Subject 05] Features: 102 cols | Saved → subject_05_features.parquet
+2026-07-01 10:19:07 | SleepSense | INFO | 
+[Subject 06] Generating synthetic data...
+2026-07-01 10:19:08 | SleepSense | INFO | [Subject 06] AHI=2.3 | Severity=None
+2026-07-01 10:19:18 | SleepSense | INFO | [Subject 06] Features: 102 cols | Saved → subject_06_features.parquet
+2026-07-01 10:19:18 | SleepSense | INFO | 
+[Subject 07] Generating synthetic data...
+2026-07-01 10:19:19 | SleepSense | INFO | [Subject 07] AHI=5.2 | Severity=Mild
+2026-07-01 10:19:29 | SleepSense | INFO | [Subject 07] Features: 102 cols | Saved → subject_07_features.parquet
+2026-07-01 10:19:29 | SleepSense | INFO | 
+[Subject 08] Generating synthetic data...
+2026-07-01 10:19:30 | SleepSense | INFO | [Subject 08] AHI=10.7 | Severity=Mild
+2026-07-01 10:19:41 | SleepSense | INFO | [Subject 08] Features: 102 cols | Saved → subject_08_features.parquet
+2026-07-01 10:19:41 | SleepSense | INFO | 
+[Subject 09] Generating synthetic data...
+2026-07-01 10:19:42 | SleepSense | INFO | [Subject 09] AHI=3.1 | Severity=None
+2026-07-01 10:19:52 | SleepSense | INFO | [Subject 09] Features: 102 cols | Saved → subject_09_features.parquet
+2026-07-01 10:19:52 | SleepSense | INFO | 
+Combining all subjects...
+2026-07-01 10:19:52 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:19:52 | SleepSense | INFO |   Synthetic Data Generation Complete!
+2026-07-01 10:19:52 | SleepSense | INFO |   Total epochs: 8,000
+2026-07-01 10:19:52 | SleepSense | INFO |   Features per epoch: 96
+2026-07-01 10:19:52 | SleepSense | INFO |   Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:19:52 | SleepSense | INFO |   Anomalous epochs: 2,272
+2026-07-01 10:19:52 | SleepSense | INFO |   Saved to: data\features
+2026-07-01 10:19:52 | SleepSense | INFO | ============================================================
+2026-07-01 10:19:52 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 10:19:52 | SleepSense | INFO | Subjects: 10
+2026-07-01 10:19:52 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:19:52 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:19:52 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 10:19:52 | SleepSense | INFO | ============================================================
+2026-07-01 10:19:52 | SleepSense | INFO | 
+--- Subject-Grouped Cross-Validation (primary evaluation) ---
+2026-07-01 10:19:52 | SleepSense | INFO |     Guarantees no subject leakage across folds, and all
+2026-07-01 10:19:52 | SleepSense | INFO |     severity classes appear across folds even with 8 subjects.
+2026-07-01 10:19:52 | SleepSense | INFO |     10 subjects → 5-fold grouped CV
+2026-07-01 10:19:52 | SleepSense | INFO | 
+  CV: LogisticRegression
+2026-07-01 10:19:52 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:19:52 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:53 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:19:53 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:54 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:19:54 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:55 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8675 | F1=0.3097
+2026-07-01 10:19:56 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:56 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0125 | F1=0.0123
+2026-07-01 10:19:57 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:57 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:19:58 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:19:58 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:19:59 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:00 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:20:00 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:01 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0900 | F1=0.0826
+2026-07-01 10:20:01 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:02 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0325 | F1=0.0315
+2026-07-01 10:20:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:03 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1300 | F1=0.1150
+2026-07-01 10:20:03 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 10:20:03 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7813
+2026-07-01 10:20:03 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5822
+2026-07-01 10:20:03 | SleepSense | INFO |     Accuracy (pooled)       : 0.5132
+2026-07-01 10:20:03 | SleepSense | INFO |     Per-class F1: None=0.325 | Mild=0.048 | Moderate=0.989 | Severe=0.966
+2026-07-01 10:20:03 | SleepSense | INFO | 
+  CV: RandomForest
+2026-07-01 10:20:03 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:20:04 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:05 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 10:20:05 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:06 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:20:06 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:07 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 10:20:07 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:08 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 10:20:09 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:10 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 10:20:10 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:11 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 10:20:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:12 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:20:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:14 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 10:20:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:15 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 10:20:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:17 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 10:20:17 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 10:20:17 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 10:20:17 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 10:20:17 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 10:20:17 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 10:20:17 | SleepSense | INFO | 
+  CV: XGBoost
+2026-07-01 10:20:17 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:20:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:23 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 10:20:23 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:27 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:20:27 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:31 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:20:31 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:36 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7412 | F1=0.4257
+2026-07-01 10:20:37 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:41 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9912 | F1=0.4978
+2026-07-01 10:20:41 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:45 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0200 | F1=0.0196
+2026-07-01 10:20:45 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:48 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:20:49 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:53 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:20:53 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:20:59 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9450 | F1=0.4859
+2026-07-01 10:21:00 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:21:09 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1663 | F1=0.1426
+2026-07-01 10:21:09 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 10:21:09 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6988
+2026-07-01 10:21:09 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5594
+2026-07-01 10:21:09 | SleepSense | INFO |     Accuracy (pooled)       : 0.4900
+2026-07-01 10:21:09 | SleepSense | INFO |     Per-class F1: None=0.305 | Mild=0.279 | Moderate=0.679 | Severe=0.975
+2026-07-01 10:21:09 | SleepSense | INFO | 
+  CV: LightGBM
+2026-07-01 10:21:09 | SleepSense | INFO | 
+  [LightGBM] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:21:10 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:21:23 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0063 | F1=0.0031
+2026-07-01 10:21:23 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:21:36 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:21:36 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:21:49 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.7762 | F1=0.4370
+2026-07-01 10:21:50 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:22:04 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.8037 | F1=0.4456
+2026-07-01 10:22:05 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:22:16 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9587 | F1=0.4895
+2026-07-01 10:22:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:22:26 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0187 | F1=0.0184
+2026-07-01 10:22:27 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:22:37 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:22:38 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:22:48 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:22:49 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:23:01 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.6900 | F1=0.4083
+2026-07-01 10:23:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:23:13 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.8137 | F1=0.2991
+2026-07-01 10:23:13 | SleepSense | INFO | 
+  [LightGBM] LOSO Pooled Results:
+2026-07-01 10:23:13 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6883
+2026-07-01 10:23:13 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5545
+2026-07-01 10:23:13 | SleepSense | INFO |     Accuracy (pooled)       : 0.5068
+2026-07-01 10:23:13 | SleepSense | INFO |     Per-class F1: None=0.465 | Mild=0.238 | Moderate=0.605 | Severe=0.910
+2026-07-01 10:23:13 | SleepSense | INFO | 
+  ── Grouped CV Summary ──
+2026-07-01 10:23:13 | SleepSense | INFO |   Model                    AUC mean    ± std    F1 mean    ± std
+2026-07-01 10:23:13 | SleepSense | INFO |   --------------------------------------------------------------
+2026-07-01 10:23:13 | SleepSense | INFO |   LogisticRegression         0.7813      nan     0.5822      nan
+2026-07-01 10:23:13 | SleepSense | INFO |   RandomForest               0.7005      nan     0.4049      nan
+2026-07-01 10:23:13 | SleepSense | INFO |   XGBoost                    0.6988      nan     0.5594      nan
+2026-07-01 10:23:13 | SleepSense | INFO |   LightGBM                   0.6883      nan     0.5545      nan
+2026-07-01 10:23:13 | SleepSense | INFO | 
+--- Single Grouped Split (secondary — for confusion matrix + SHAP) ---
+2026-07-01 10:23:14 | SleepSense | WARNING | Could not find a grouped split covering all classes in both train and test after 50 attempts — falling back to the last attempted split. Metrics for missing classes will be NaN/undefined. Consider using cross_validate_grouped() instead, or generating more synthetic subjects.
+2026-07-01 10:23:14 | SleepSense | INFO | Data split (grouped by subject) → Train: 6400 epochs (8 subjects) | Test: 1600 epochs (2 subjects) | Features: 97
+2026-07-01 10:23:14 | SleepSense | INFO | SMOTE: 6400 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:23:14 | SleepSense | INFO | 
+Training LogisticRegression...
+2026-07-01 10:23:16 | SleepSense | WARNING | [LogisticRegression] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:23:16 | SleepSense | INFO | 
+[LogisticRegression] ROC-AUC: nan | F1-macro: 0.3405 | Acc: 0.5050
+2026-07-01 10:23:16 | SleepSense | INFO | Saved LogisticRegression → models\saved\logisticregression_model.pkl
+2026-07-01 10:23:16 | SleepSense | INFO | 
+Training RandomForest...
+2026-07-01 10:23:17 | SleepSense | WARNING | [RandomForest] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:23:17 | SleepSense | INFO | 
+[RandomForest] ROC-AUC: nan | F1-macro: 0.3933 | Acc: 0.5437
+2026-07-01 10:23:17 | SleepSense | INFO | Saved RandomForest → models\saved\randomforest_model.pkl
+2026-07-01 10:23:17 | SleepSense | INFO | 
+Training XGBoost...
+2026-07-01 10:23:22 | SleepSense | WARNING | [XGBoost] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:23:22 | SleepSense | INFO | 
+[XGBoost] ROC-AUC: nan | F1-macro: 0.2366 | Acc: 0.4238
+2026-07-01 10:23:22 | SleepSense | INFO | Saved XGBoost → models\saved\xgboost_model.pkl
+2026-07-01 10:23:22 | SleepSense | INFO | 
+Training LightGBM...
+2026-07-01 10:23:28 | SleepSense | WARNING | [LightGBM] ROC-AUC computation failed: Only one class present in y_true. ROC AUC score is not defined in that case.
+2026-07-01 10:23:28 | SleepSense | INFO | 
+[LightGBM] ROC-AUC: nan | F1-macro: 0.2116 | Acc: 0.3669
+2026-07-01 10:23:28 | SleepSense | INFO | Saved LightGBM → models\saved\lightgbm_model.pkl
+2026-07-01 10:23:29 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:23:29 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 10:23:29 | SleepSense | INFO | ============================================================
+2026-07-01 10:23:29 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 10:23:29 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 10:23:29 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 10:23:29 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 10:23:30 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 10:23:30 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 10:23:30 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 10:23:32 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 10:23:37 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52140 | Val: 0.46224
+2026-07-01 10:23:41 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47230 | Val: 0.41557
+2026-07-01 10:23:46 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45094 | Val: 0.39981
+2026-07-01 10:23:50 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43668 | Val: 0.37398
+2026-07-01 10:23:54 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42224 | Val: 0.37142
+2026-07-01 10:23:54 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37142
+2026-07-01 10:23:54 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38910
+2026-07-01 10:23:54 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 10:23:54 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 10:23:54 | SleepSense | INFO | Anomaly Eval → Precision: 0.780 | Recall: 1.000 | F1: 0.876
+2026-07-01 10:23:54 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 10:23:54 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:23:54 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 10:23:54 | SleepSense | INFO | ============================================================
+2026-07-01 10:23:54 | SleepSense | INFO | 
+             Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+LogisticRegression           0.7813      0.3405         0.5108    0.5050   0.0222      0.0       0.9994        0.0
+      RandomForest           0.7005      0.3933         0.5899    0.5437   0.9918      0.0       0.1880        0.0
+           XGBoost           0.6988      0.2366         0.4732    0.4238   0.9049      0.0       0.0416        0.0
+          LightGBM           0.6883      0.2116         0.4231    0.3669   0.8438      0.0       0.0025        0.0
+2026-07-01 10:23:54 | SleepSense | INFO | Results saved → models/results/
+2026-07-01 10:23:57 | SleepSense | INFO | ROC curves saved → models/results/roc_curves.html
+2026-07-01 10:23:57 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:23:57 | SleepSense | INFO |   Pipeline complete in 7.5 minutes
+2026-07-01 10:23:57 | SleepSense | INFO |   Results → models/results/
+2026-07-01 10:23:57 | SleepSense | INFO | ============================================================
+
+2026-07-01 10:40:45 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:40:45 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 10:40:45 | SleepSense | INFO |   Mode: REAL
+2026-07-01 10:40:45 | SleepSense | INFO | ============================================================
+2026-07-01 10:40:45 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:40:45 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 10:40:45 | SleepSense | INFO | ============================================================
+2026-07-01 10:40:45 | SleepSense | INFO | Real mode: loading UCDDB subjects from data/raw...
+2026-07-01 10:40:45 | SleepSense | INFO | Discovered 8 complete UCDDB subjects in data/raw: ['002', '003', '005', '006', '007', '008', '009', '010']
+2026-07-01 10:40:49 | SleepSense | INFO | Loaded ucddb002.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.24h | Fs: 128.0Hz
+2026-07-01 10:40:49 | SleepSense | INFO | [Subject 002] AHI=23.7 (Moderate) | 124 apnea/hypopnea events | 5.22h sleep
+2026-07-01 10:40:49 | SleepSense | INFO | [Subject 002] Starting preprocessing...
+2026-07-01 10:40:51 | SleepSense | INFO | Segmented 9 channels → 749 epochs each
+2026-07-01 10:40:51 | SleepSense | INFO | Artifacts: 36/749 epochs (4.8%)
+2026-07-01 10:40:51 | SleepSense | INFO | [Subject 002] 749 epochs | 713 good (95.2%)
+2026-07-01 10:40:51 | SleepSense | INFO | [Subject 002] Extracting features for 749 epochs...
+2026-07-01 10:40:51 | SleepSense | ERROR | Failed processing subject ucddb002: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:04 | SleepSense | INFO | Loaded ucddb003.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.36h | Fs: 128.0Hz
+2026-07-01 10:41:04 | SleepSense | INFO | [Subject 003] AHI=51.3 (Severe) | 305 apnea/hypopnea events | 5.95h sleep
+2026-07-01 10:41:04 | SleepSense | INFO | [Subject 003] Starting preprocessing...
+2026-07-01 10:41:06 | SleepSense | INFO | Segmented 9 channels → 882 epochs each
+2026-07-01 10:41:07 | SleepSense | INFO | Artifacts: 37/882 epochs (4.2%)
+2026-07-01 10:41:07 | SleepSense | INFO | [Subject 003] 882 epochs | 845 good (95.8%)
+2026-07-01 10:41:07 | SleepSense | INFO | [Subject 003] Extracting features for 882 epochs...
+2026-07-01 10:41:07 | SleepSense | ERROR | Failed processing subject ucddb003: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:14 | SleepSense | INFO | Loaded ucddb005.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.89h | Fs: 128.0Hz
+2026-07-01 10:41:14 | SleepSense | INFO | [Subject 005] AHI=13.2 (Mild) | 57 apnea/hypopnea events | 4.31h sleep
+2026-07-01 10:41:15 | SleepSense | INFO | [Subject 005] Starting preprocessing...
+2026-07-01 10:41:16 | SleepSense | INFO | Segmented 9 channels → 826 epochs each
+2026-07-01 10:41:16 | SleepSense | INFO | Artifacts: 41/826 epochs (5.0%)
+2026-07-01 10:41:17 | SleepSense | INFO | [Subject 005] 826 epochs | 785 good (95.0%)
+2026-07-01 10:41:17 | SleepSense | INFO | [Subject 005] Extracting features for 826 epochs...
+2026-07-01 10:41:17 | SleepSense | ERROR | Failed processing subject ucddb005: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:25 | SleepSense | INFO | Loaded ucddb006.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.74h | Fs: 128.0Hz
+2026-07-01 10:41:25 | SleepSense | INFO | [Subject 006] AHI=31.3 (Severe) | 187 apnea/hypopnea events | 5.97h sleep
+2026-07-01 10:41:25 | SleepSense | INFO | [Subject 006] Starting preprocessing...
+2026-07-01 10:41:27 | SleepSense | INFO | Segmented 9 channels → 808 epochs each
+2026-07-01 10:41:27 | SleepSense | INFO | Artifacts: 37/808 epochs (4.6%)
+2026-07-01 10:41:27 | SleepSense | INFO | [Subject 006] 808 epochs | 771 good (95.4%)
+2026-07-01 10:41:27 | SleepSense | INFO | [Subject 006] Extracting features for 808 epochs...
+2026-07-01 10:41:27 | SleepSense | ERROR | Failed processing subject ucddb006: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:39 | SleepSense | INFO | Loaded ucddb007.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.78h | Fs: 128.0Hz
+2026-07-01 10:41:39 | SleepSense | INFO | [Subject 007] AHI=12.0 (Mild) | 73 apnea/hypopnea events | 6.08h sleep
+2026-07-01 10:41:40 | SleepSense | INFO | [Subject 007] Starting preprocessing...
+2026-07-01 10:41:41 | SleepSense | INFO | Segmented 9 channels → 813 epochs each
+2026-07-01 10:41:41 | SleepSense | INFO | Artifacts: 0/813 epochs (0.0%)
+2026-07-01 10:41:42 | SleepSense | INFO | [Subject 007] 813 epochs | 813 good (100.0%)
+2026-07-01 10:41:42 | SleepSense | INFO | [Subject 007] Extracting features for 813 epochs...
+2026-07-01 10:41:42 | SleepSense | ERROR | Failed processing subject ucddb007: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:50 | SleepSense | INFO | Loaded ucddb008.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.40h | Fs: 128.0Hz
+2026-07-01 10:41:50 | SleepSense | INFO | [Subject 008] AHI=4.6 (None) | 19 apnea/hypopnea events | 4.12h sleep
+2026-07-01 10:41:50 | SleepSense | INFO | [Subject 008] Starting preprocessing...
+2026-07-01 10:41:52 | SleepSense | INFO | Segmented 9 channels → 768 epochs each
+2026-07-01 10:41:52 | SleepSense | INFO | Artifacts: 66/768 epochs (8.6%)
+2026-07-01 10:41:52 | SleepSense | INFO | [Subject 008] 768 epochs | 702 good (91.4%)
+2026-07-01 10:41:52 | SleepSense | INFO | [Subject 008] Extracting features for 768 epochs...
+2026-07-01 10:41:52 | SleepSense | ERROR | Failed processing subject ucddb008: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:41:59 | SleepSense | INFO | Loaded ucddb009.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.71h | Fs: 128.0Hz
+2026-07-01 10:41:59 | SleepSense | INFO | [Subject 009] AHI=12.4 (Mild) | 76 apnea/hypopnea events | 6.12h sleep
+2026-07-01 10:41:59 | SleepSense | INFO | [Subject 009] Starting preprocessing...
+2026-07-01 10:42:01 | SleepSense | INFO | Segmented 9 channels → 925 epochs each
+2026-07-01 10:42:01 | SleepSense | INFO | Artifacts: 8/925 epochs (0.9%)
+2026-07-01 10:42:01 | SleepSense | INFO | [Subject 009] 925 epochs | 917 good (99.1%)
+2026-07-01 10:42:01 | SleepSense | INFO | [Subject 009] Extracting features for 925 epochs...
+2026-07-01 10:42:01 | SleepSense | ERROR | Failed processing subject ucddb009: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:42:10 | SleepSense | INFO | Loaded ucddb010.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.56h | Fs: 128.0Hz
+2026-07-01 10:42:10 | SleepSense | INFO | [Subject 010] AHI=33.6 (Severe) | 233 apnea/hypopnea events | 6.94h sleep
+2026-07-01 10:42:10 | SleepSense | INFO | [Subject 010] Starting preprocessing...
+2026-07-01 10:42:12 | SleepSense | INFO | Segmented 9 channels → 907 epochs each
+2026-07-01 10:42:12 | SleepSense | INFO | Artifacts: 0/907 epochs (0.0%)
+2026-07-01 10:42:13 | SleepSense | INFO | [Subject 010] 907 epochs | 907 good (100.0%)
+2026-07-01 10:42:13 | SleepSense | INFO | [Subject 010] Extracting features for 907 epochs...
+2026-07-01 10:42:13 | SleepSense | ERROR | Failed processing subject ucddb010: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 10:42:13 | SleepSense | ERROR | No subjects processed — falling back to synthetic data.
+2026-07-01 10:42:13 | SleepSense | INFO | ============================================================
+2026-07-01 10:42:13 | SleepSense | INFO |   SleepSense — Synthetic Data Generator
+2026-07-01 10:42:13 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-07-01 10:42:13 | SleepSense | INFO | ============================================================
+2026-07-01 10:42:13 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-07-01 10:42:14 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-07-01 10:42:24 | SleepSense | INFO | [Subject 00] Features: 102 cols | Saved → subject_00_features.parquet
+2026-07-01 10:42:24 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-07-01 10:42:25 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-07-01 10:42:35 | SleepSense | INFO | [Subject 01] Features: 102 cols | Saved → subject_01_features.parquet
+2026-07-01 10:42:35 | SleepSense | INFO | 
+[Subject 02] Generating synthetic data...
+2026-07-01 10:42:36 | SleepSense | INFO | [Subject 02] AHI=32.7 | Severity=Severe
+2026-07-01 10:42:47 | SleepSense | INFO | [Subject 02] Features: 102 cols | Saved → subject_02_features.parquet
+2026-07-01 10:42:47 | SleepSense | INFO | 
+[Subject 03] Generating synthetic data...
+2026-07-01 10:42:47 | SleepSense | INFO | [Subject 03] AHI=2.5 | Severity=None
+2026-07-01 10:42:58 | SleepSense | INFO | [Subject 03] Features: 102 cols | Saved → subject_03_features.parquet
+2026-07-01 10:42:58 | SleepSense | INFO | 
+[Subject 04] Generating synthetic data...
+2026-07-01 10:42:59 | SleepSense | INFO | [Subject 04] AHI=18.9 | Severity=Moderate
+2026-07-01 10:43:09 | SleepSense | INFO | [Subject 04] Features: 102 cols | Saved → subject_04_features.parquet
+2026-07-01 10:43:09 | SleepSense | INFO | 
+[Subject 05] Generating synthetic data...
+2026-07-01 10:43:10 | SleepSense | INFO | [Subject 05] AHI=13.2 | Severity=Mild
+2026-07-01 10:43:20 | SleepSense | INFO | [Subject 05] Features: 102 cols | Saved → subject_05_features.parquet
+2026-07-01 10:43:20 | SleepSense | INFO | 
+[Subject 06] Generating synthetic data...
+2026-07-01 10:43:21 | SleepSense | INFO | [Subject 06] AHI=2.3 | Severity=None
+2026-07-01 10:43:38 | SleepSense | INFO | [Subject 06] Features: 102 cols | Saved → subject_06_features.parquet
+2026-07-01 10:43:38 | SleepSense | INFO | 
+[Subject 07] Generating synthetic data...
+2026-07-01 10:43:41 | SleepSense | INFO | [Subject 07] AHI=5.2 | Severity=Mild
+2026-07-01 10:44:17 | SleepSense | INFO | [Subject 07] Features: 102 cols | Saved → subject_07_features.parquet
+2026-07-01 10:44:17 | SleepSense | INFO | 
+[Subject 08] Generating synthetic data...
+2026-07-01 10:44:19 | SleepSense | INFO | [Subject 08] AHI=10.7 | Severity=Mild
+2026-07-01 10:44:54 | SleepSense | INFO | [Subject 08] Features: 102 cols | Saved → subject_08_features.parquet
+2026-07-01 10:44:54 | SleepSense | INFO | 
+[Subject 09] Generating synthetic data...
+2026-07-01 10:44:57 | SleepSense | INFO | [Subject 09] AHI=3.1 | Severity=None
+2026-07-01 10:45:39 | SleepSense | INFO | [Subject 09] Features: 102 cols | Saved → subject_09_features.parquet
+2026-07-01 10:45:39 | SleepSense | INFO | 
+Combining all subjects...
+2026-07-01 10:45:39 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:45:39 | SleepSense | INFO |   Synthetic Data Generation Complete!
+2026-07-01 10:45:39 | SleepSense | INFO |   Total epochs: 8,000
+2026-07-01 10:45:39 | SleepSense | INFO |   Features per epoch: 96
+2026-07-01 10:45:39 | SleepSense | INFO |   Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:45:39 | SleepSense | INFO |   Anomalous epochs: 2,272
+2026-07-01 10:45:39 | SleepSense | INFO |   Saved to: data\features
+2026-07-01 10:45:39 | SleepSense | INFO | ============================================================
+2026-07-01 10:45:39 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 10:45:39 | SleepSense | INFO | Subjects: 10
+2026-07-01 10:45:39 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:45:39 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:45:39 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 10:45:39 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 10:45:39 | SleepSense | INFO | ============================================================
+2026-07-01 10:45:39 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:45:39 | SleepSense | INFO |   LogisticRegression
+2026-07-01 10:45:39 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:45:40 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:41 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:45:41 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:41 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:45:42 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:43 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8675 | F1=0.3097
+2026-07-01 10:45:43 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:44 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0125 | F1=0.0123
+2026-07-01 10:45:44 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:45 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:45:45 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:46 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:45:46 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:47 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:45:48 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:51 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0900 | F1=0.0826
+2026-07-01 10:45:51 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:45:57 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0325 | F1=0.0315
+2026-07-01 10:45:57 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:00 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1300 | F1=0.1150
+2026-07-01 10:46:00 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 10:46:00 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7813
+2026-07-01 10:46:00 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5822
+2026-07-01 10:46:00 | SleepSense | INFO |     Accuracy (pooled)       : 0.5132
+2026-07-01 10:46:00 | SleepSense | INFO |     Per-class F1: None=0.325 | Mild=0.048 | Moderate=0.989 | Severe=0.966
+2026-07-01 10:46:01 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:46:01 | SleepSense | INFO |   RandomForest
+2026-07-01 10:46:01 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:46:01 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:06 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 10:46:06 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:11 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:46:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:16 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 10:46:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:21 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 10:46:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:26 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 10:46:27 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:31 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 10:46:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:36 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:46:37 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:42 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 10:46:42 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:47 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 10:46:48 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:46:55 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 10:46:55 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 10:46:55 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 10:46:55 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 10:46:55 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 10:46:55 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 10:46:55 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:46:55 | SleepSense | INFO |   XGBoost
+2026-07-01 10:46:55 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:46:56 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:03 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 10:47:04 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:08 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:47:08 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:10 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:47:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:15 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7412 | F1=0.4257
+2026-07-01 10:47:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:20 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9912 | F1=0.4978
+2026-07-01 10:47:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:31 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0200 | F1=0.0196
+2026-07-01 10:47:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:42 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:47:42 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:47:51 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:47:52 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:02 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9450 | F1=0.4859
+2026-07-01 10:48:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:06 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1663 | F1=0.1426
+2026-07-01 10:48:06 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 10:48:06 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6988
+2026-07-01 10:48:06 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5594
+2026-07-01 10:48:06 | SleepSense | INFO |     Accuracy (pooled)       : 0.4900
+2026-07-01 10:48:06 | SleepSense | INFO |     Per-class F1: None=0.305 | Mild=0.279 | Moderate=0.679 | Severe=0.975
+2026-07-01 10:48:07 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:48:07 | SleepSense | INFO |   LightGBM
+2026-07-01 10:48:07 | SleepSense | INFO | 
+  [LightGBM] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:48:07 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:12 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0063 | F1=0.0031
+2026-07-01 10:48:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:17 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:48:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:22 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.7762 | F1=0.4370
+2026-07-01 10:48:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:28 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.8037 | F1=0.4456
+2026-07-01 10:48:28 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:33 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9587 | F1=0.4895
+2026-07-01 10:48:34 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:39 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0187 | F1=0.0184
+2026-07-01 10:48:39 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:44 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:48:44 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:49 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:48:50 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:48:55 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.6900 | F1=0.4083
+2026-07-01 10:48:55 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:49:00 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.8137 | F1=0.2991
+2026-07-01 10:49:00 | SleepSense | INFO | 
+  [LightGBM] LOSO Pooled Results:
+2026-07-01 10:49:00 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6883
+2026-07-01 10:49:00 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5545
+2026-07-01 10:49:00 | SleepSense | INFO |     Accuracy (pooled)       : 0.5068
+2026-07-01 10:49:00 | SleepSense | INFO |     Per-class F1: None=0.465 | Mild=0.238 | Moderate=0.605 | Severe=0.910
+2026-07-01 10:49:01 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 10:49:01 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 10:49:01 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 10:49:01 | SleepSense | INFO |   LogisticRegression        0.7813    0.5822    0.5132
+2026-07-01 10:49:01 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 10:49:01 | SleepSense | INFO |   XGBoost                   0.6988    0.5594    0.4900
+2026-07-01 10:49:01 | SleepSense | INFO |   LightGBM                  0.6883    0.5545    0.5068
+2026-07-01 10:49:01 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 10:49:03 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:49:03 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 10:49:03 | SleepSense | INFO | ============================================================
+2026-07-01 10:49:03 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 10:49:03 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 10:49:03 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 10:49:03 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 10:49:04 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 10:49:04 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 10:49:04 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 10:49:06 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 10:49:09 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52140 | Val: 0.46224
+2026-07-01 10:49:14 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47230 | Val: 0.41557
+2026-07-01 10:49:19 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45094 | Val: 0.39981
+2026-07-01 10:49:26 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43668 | Val: 0.37398
+2026-07-01 10:49:40 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42224 | Val: 0.37142
+2026-07-01 10:49:40 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37142
+2026-07-01 10:49:40 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38910
+2026-07-01 10:49:40 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 10:49:40 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 10:49:40 | SleepSense | INFO | Anomaly Eval → Precision: 0.780 | Recall: 1.000 | F1: 0.876
+2026-07-01 10:49:40 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 10:49:40 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:49:40 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 10:49:40 | SleepSense | INFO | ============================================================
+2026-07-01 10:55:11 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:55:11 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 10:55:11 | SleepSense | INFO |   Mode: REAL
+2026-07-01 10:55:11 | SleepSense | INFO | ============================================================
+2026-07-01 10:55:11 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:55:11 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 10:55:11 | SleepSense | INFO | ============================================================
+2026-07-01 10:55:11 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-07-01 10:55:11 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 10:55:11 | SleepSense | INFO | Subjects: 10
+2026-07-01 10:55:11 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 10:55:11 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:55:11 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 10:55:11 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 10:55:11 | SleepSense | INFO | ============================================================
+2026-07-01 10:55:11 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:55:11 | SleepSense | INFO |   LogisticRegression
+2026-07-01 10:55:11 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:55:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:14 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:55:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:17 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:55:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:21 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8675 | F1=0.3097
+2026-07-01 10:55:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:25 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0125 | F1=0.0123
+2026-07-01 10:55:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:28 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:55:29 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:31 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:55:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:35 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:55:36 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:39 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0900 | F1=0.0826
+2026-07-01 10:55:40 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:46 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0325 | F1=0.0315
+2026-07-01 10:55:46 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:49 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1300 | F1=0.1150
+2026-07-01 10:55:49 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 10:55:49 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7813
+2026-07-01 10:55:49 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5822
+2026-07-01 10:55:49 | SleepSense | INFO |     Accuracy (pooled)       : 0.5132
+2026-07-01 10:55:49 | SleepSense | INFO |     Per-class F1: None=0.325 | Mild=0.048 | Moderate=0.989 | Severe=0.966
+2026-07-01 10:55:50 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:55:50 | SleepSense | INFO |   RandomForest
+2026-07-01 10:55:50 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:55:50 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:55:55 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 10:55:56 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:01 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:56:01 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:08 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 10:56:09 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:14 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 10:56:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:19 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 10:56:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:24 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 10:56:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:30 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:56:31 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:35 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 10:56:36 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:40 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 10:56:41 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:44 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 10:56:44 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 10:56:44 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 10:56:44 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 10:56:44 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 10:56:44 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 10:56:44 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:56:44 | SleepSense | INFO |   XGBoost
+2026-07-01 10:56:44 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:56:45 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:50 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 10:56:51 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:55 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:56:55 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:56:59 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:56:59 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:04 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7412 | F1=0.4257
+2026-07-01 10:57:04 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:08 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9912 | F1=0.4978
+2026-07-01 10:57:09 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:13 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0200 | F1=0.0196
+2026-07-01 10:57:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:17 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:57:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:21 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:57:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:27 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9450 | F1=0.4859
+2026-07-01 10:57:27 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:32 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1663 | F1=0.1426
+2026-07-01 10:57:32 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 10:57:32 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6988
+2026-07-01 10:57:32 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5594
+2026-07-01 10:57:32 | SleepSense | INFO |     Accuracy (pooled)       : 0.4900
+2026-07-01 10:57:32 | SleepSense | INFO |     Per-class F1: None=0.305 | Mild=0.279 | Moderate=0.679 | Severe=0.975
+2026-07-01 10:57:32 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 10:57:32 | SleepSense | INFO |   LightGBM
+2026-07-01 10:57:32 | SleepSense | INFO | 
+  [LightGBM] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 10:57:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:37 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0063 | F1=0.0031
+2026-07-01 10:57:38 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:42 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 10:57:43 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:47 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.7762 | F1=0.4370
+2026-07-01 10:57:47 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:52 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.8037 | F1=0.4456
+2026-07-01 10:57:53 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:57:57 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9587 | F1=0.4895
+2026-07-01 10:57:57 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:58:02 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0187 | F1=0.0184
+2026-07-01 10:58:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:58:07 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:58:07 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:58:11 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 10:58:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:58:17 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.6900 | F1=0.4083
+2026-07-01 10:58:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 10:58:22 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.8137 | F1=0.2991
+2026-07-01 10:58:22 | SleepSense | INFO | 
+  [LightGBM] LOSO Pooled Results:
+2026-07-01 10:58:22 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6883
+2026-07-01 10:58:22 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5545
+2026-07-01 10:58:22 | SleepSense | INFO |     Accuracy (pooled)       : 0.5068
+2026-07-01 10:58:22 | SleepSense | INFO |     Per-class F1: None=0.465 | Mild=0.238 | Moderate=0.605 | Severe=0.910
+2026-07-01 10:58:22 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 10:58:22 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 10:58:22 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 10:58:22 | SleepSense | INFO |   LogisticRegression        0.7813    0.5822    0.5132
+2026-07-01 10:58:22 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 10:58:22 | SleepSense | INFO |   XGBoost                   0.6988    0.5594    0.4900
+2026-07-01 10:58:22 | SleepSense | INFO |   LightGBM                  0.6883    0.5545    0.5068
+2026-07-01 10:58:23 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 10:58:24 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:58:24 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 10:58:24 | SleepSense | INFO | ============================================================
+2026-07-01 10:58:24 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 10:58:24 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 10:58:24 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 10:58:25 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 10:58:25 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 10:58:25 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 10:58:25 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 10:58:27 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 10:58:30 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52140 | Val: 0.46224
+2026-07-01 10:58:35 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47230 | Val: 0.41557
+2026-07-01 10:58:39 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45094 | Val: 0.39981
+2026-07-01 10:58:43 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43668 | Val: 0.37398
+2026-07-01 10:58:47 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42224 | Val: 0.37142
+2026-07-01 10:58:47 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37142
+2026-07-01 10:58:47 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38910
+2026-07-01 10:58:47 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 10:58:47 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 10:58:47 | SleepSense | INFO | Anomaly Eval → Precision: 0.780 | Recall: 1.000 | F1: 0.876
+2026-07-01 10:58:47 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 10:58:47 | SleepSense | INFO | 
+============================================================
+2026-07-01 10:58:47 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 10:58:47 | SleepSense | INFO | ============================================================
+2026-07-01 10:58:47 | SleepSense | INFO | 
+             Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+LogisticRegression           0.7813      0.5822         0.5031    0.5132   0.3255   0.0483       0.9892     0.9657
+      RandomForest           0.7005      0.4049         0.3639    0.3432   0.3299   0.0700       0.4891     0.7307
+           XGBoost           0.6988      0.5594         0.5059    0.4900   0.3050   0.2790       0.6788     0.9750
+          LightGBM           0.6883      0.5545         0.5140    0.5068   0.4654   0.2381       0.6045     0.9100
+2026-07-01 11:03:46 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:03:46 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 11:03:46 | SleepSense | INFO |   Mode: REAL
+2026-07-01 11:03:46 | SleepSense | INFO | ============================================================
+2026-07-01 11:03:46 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:03:46 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 11:03:46 | SleepSense | INFO | ============================================================
+2026-07-01 11:03:46 | SleepSense | INFO | Real mode: loading UCDDB subjects from data/raw...
+2026-07-01 11:03:46 | SleepSense | INFO | Discovered 8 complete UCDDB subjects in data/raw: ['002', '003', '005', '006', '007', '008', '009', '010']
+2026-07-01 11:03:50 | SleepSense | INFO | Loaded ucddb002.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.24h | Fs: 128.0Hz
+2026-07-01 11:03:50 | SleepSense | INFO | [Subject 002] AHI=23.7 (Moderate) | 124 apnea/hypopnea events | 5.22h sleep
+2026-07-01 11:03:50 | SleepSense | INFO | [Subject 002] Starting preprocessing...
+2026-07-01 11:03:51 | SleepSense | INFO | Segmented 9 channels → 749 epochs each
+2026-07-01 11:03:51 | SleepSense | INFO | Artifacts: 36/749 epochs (4.8%)
+2026-07-01 11:03:52 | SleepSense | INFO | [Subject 002] 749 epochs | 713 good (95.2%)
+2026-07-01 11:03:52 | SleepSense | INFO | [Subject 002] Extracting features for 749 epochs...
+2026-07-01 11:03:52 | SleepSense | ERROR | Failed processing subject ucddb002: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:04:05 | SleepSense | INFO | Loaded ucddb003.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.36h | Fs: 128.0Hz
+2026-07-01 11:04:05 | SleepSense | INFO | [Subject 003] AHI=51.3 (Severe) | 305 apnea/hypopnea events | 5.95h sleep
+2026-07-01 11:04:05 | SleepSense | INFO | [Subject 003] Starting preprocessing...
+2026-07-01 11:04:07 | SleepSense | INFO | Segmented 9 channels → 882 epochs each
+2026-07-01 11:04:07 | SleepSense | INFO | Artifacts: 37/882 epochs (4.2%)
+2026-07-01 11:04:07 | SleepSense | INFO | [Subject 003] 882 epochs | 845 good (95.8%)
+2026-07-01 11:04:07 | SleepSense | INFO | [Subject 003] Extracting features for 882 epochs...
+2026-07-01 11:04:07 | SleepSense | ERROR | Failed processing subject ucddb003: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:04:15 | SleepSense | INFO | Loaded ucddb005.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.89h | Fs: 128.0Hz
+2026-07-01 11:04:15 | SleepSense | INFO | [Subject 005] AHI=13.2 (Mild) | 57 apnea/hypopnea events | 4.31h sleep
+2026-07-01 11:04:15 | SleepSense | INFO | [Subject 005] Starting preprocessing...
+2026-07-01 11:04:17 | SleepSense | INFO | Segmented 9 channels → 826 epochs each
+2026-07-01 11:04:17 | SleepSense | INFO | Artifacts: 41/826 epochs (5.0%)
+2026-07-01 11:04:18 | SleepSense | INFO | [Subject 005] 826 epochs | 785 good (95.0%)
+2026-07-01 11:04:18 | SleepSense | INFO | [Subject 005] Extracting features for 826 epochs...
+2026-07-01 11:04:18 | SleepSense | ERROR | Failed processing subject ucddb005: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:04:26 | SleepSense | INFO | Loaded ucddb006.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.74h | Fs: 128.0Hz
+2026-07-01 11:04:26 | SleepSense | INFO | [Subject 006] AHI=31.3 (Severe) | 187 apnea/hypopnea events | 5.97h sleep
+2026-07-01 11:04:26 | SleepSense | INFO | [Subject 006] Starting preprocessing...
+2026-07-01 11:04:28 | SleepSense | INFO | Segmented 9 channels → 808 epochs each
+2026-07-01 11:04:28 | SleepSense | INFO | Artifacts: 37/808 epochs (4.6%)
+2026-07-01 11:04:29 | SleepSense | INFO | [Subject 006] 808 epochs | 771 good (95.4%)
+2026-07-01 11:04:29 | SleepSense | INFO | [Subject 006] Extracting features for 808 epochs...
+2026-07-01 11:04:29 | SleepSense | ERROR | Failed processing subject ucddb006: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:04:41 | SleepSense | INFO | Loaded ucddb007.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.78h | Fs: 128.0Hz
+2026-07-01 11:04:41 | SleepSense | INFO | [Subject 007] AHI=12.0 (Mild) | 73 apnea/hypopnea events | 6.08h sleep
+2026-07-01 11:04:41 | SleepSense | INFO | [Subject 007] Starting preprocessing...
+2026-07-01 11:04:43 | SleepSense | INFO | Segmented 9 channels → 813 epochs each
+2026-07-01 11:04:43 | SleepSense | INFO | Artifacts: 0/813 epochs (0.0%)
+2026-07-01 11:04:44 | SleepSense | INFO | [Subject 007] 813 epochs | 813 good (100.0%)
+2026-07-01 11:04:44 | SleepSense | INFO | [Subject 007] Extracting features for 813 epochs...
+2026-07-01 11:04:44 | SleepSense | ERROR | Failed processing subject ucddb007: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:04:52 | SleepSense | INFO | Loaded ucddb008.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 6.40h | Fs: 128.0Hz
+2026-07-01 11:04:52 | SleepSense | INFO | [Subject 008] AHI=4.6 (None) | 19 apnea/hypopnea events | 4.12h sleep
+2026-07-01 11:04:52 | SleepSense | INFO | [Subject 008] Starting preprocessing...
+2026-07-01 11:04:54 | SleepSense | INFO | Segmented 9 channels → 768 epochs each
+2026-07-01 11:04:54 | SleepSense | INFO | Artifacts: 66/768 epochs (8.6%)
+2026-07-01 11:04:54 | SleepSense | INFO | [Subject 008] 768 epochs | 702 good (91.4%)
+2026-07-01 11:04:54 | SleepSense | INFO | [Subject 008] Extracting features for 768 epochs...
+2026-07-01 11:04:54 | SleepSense | ERROR | Failed processing subject ucddb008: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:05:01 | SleepSense | INFO | Loaded ucddb009.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.71h | Fs: 128.0Hz
+2026-07-01 11:05:01 | SleepSense | INFO | [Subject 009] AHI=12.4 (Mild) | 76 apnea/hypopnea events | 6.12h sleep
+2026-07-01 11:05:01 | SleepSense | INFO | [Subject 009] Starting preprocessing...
+2026-07-01 11:05:03 | SleepSense | INFO | Segmented 9 channels → 925 epochs each
+2026-07-01 11:05:03 | SleepSense | INFO | Artifacts: 8/925 epochs (0.9%)
+2026-07-01 11:05:03 | SleepSense | INFO | [Subject 009] 925 epochs | 917 good (99.1%)
+2026-07-01 11:05:03 | SleepSense | INFO | [Subject 009] Extracting features for 925 epochs...
+2026-07-01 11:05:03 | SleepSense | ERROR | Failed processing subject ucddb009: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:05:12 | SleepSense | INFO | Loaded ucddb010.rec | Channels: ['C3A2', 'C4A1', 'Lefteye', 'RightEye', 'EMG', 'Flow', 'SpO2', 'ribcage', 'abdo'] | Duration: 7.56h | Fs: 128.0Hz
+2026-07-01 11:05:12 | SleepSense | INFO | [Subject 010] AHI=33.6 (Severe) | 233 apnea/hypopnea events | 6.94h sleep
+2026-07-01 11:05:13 | SleepSense | INFO | [Subject 010] Starting preprocessing...
+2026-07-01 11:05:14 | SleepSense | INFO | Segmented 9 channels → 907 epochs each
+2026-07-01 11:05:15 | SleepSense | INFO | Artifacts: 0/907 epochs (0.0%)
+2026-07-01 11:05:15 | SleepSense | INFO | [Subject 010] 907 epochs | 907 good (100.0%)
+2026-07-01 11:05:15 | SleepSense | INFO | [Subject 010] Extracting features for 907 epochs...
+2026-07-01 11:05:15 | SleepSense | ERROR | Failed processing subject ucddb010: module 'numpy' has no attribute 'trapezoid'
+2026-07-01 11:05:15 | SleepSense | ERROR | No subjects processed — falling back to synthetic data.
+2026-07-01 11:05:15 | SleepSense | INFO | ============================================================
+2026-07-01 11:05:15 | SleepSense | INFO |   SleepSense — Synthetic Data Generator
+2026-07-01 11:05:15 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-07-01 11:05:15 | SleepSense | INFO | ============================================================
+2026-07-01 11:05:15 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-07-01 11:05:16 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-07-01 11:05:26 | SleepSense | INFO | [Subject 00] Features: 102 cols | Saved → subject_00_features.parquet
+2026-07-01 11:05:26 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-07-01 11:05:27 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-07-01 11:05:37 | SleepSense | INFO | [Subject 01] Features: 102 cols | Saved → subject_01_features.parquet
+2026-07-01 11:05:37 | SleepSense | INFO | 
+[Subject 02] Generating synthetic data...
+2026-07-01 11:05:38 | SleepSense | INFO | [Subject 02] AHI=32.7 | Severity=Severe
+2026-07-01 11:05:49 | SleepSense | INFO | [Subject 02] Features: 102 cols | Saved → subject_02_features.parquet
+2026-07-01 11:05:49 | SleepSense | INFO | 
+[Subject 03] Generating synthetic data...
+2026-07-01 11:05:50 | SleepSense | INFO | [Subject 03] AHI=2.5 | Severity=None
+2026-07-01 11:06:00 | SleepSense | INFO | [Subject 03] Features: 102 cols | Saved → subject_03_features.parquet
+2026-07-01 11:06:00 | SleepSense | INFO | 
+[Subject 04] Generating synthetic data...
+2026-07-01 11:06:01 | SleepSense | INFO | [Subject 04] AHI=18.9 | Severity=Moderate
+2026-07-01 11:06:12 | SleepSense | INFO | [Subject 04] Features: 102 cols | Saved → subject_04_features.parquet
+2026-07-01 11:06:12 | SleepSense | INFO | 
+[Subject 05] Generating synthetic data...
+2026-07-01 11:06:12 | SleepSense | INFO | [Subject 05] AHI=13.2 | Severity=Mild
+2026-07-01 11:06:23 | SleepSense | INFO | [Subject 05] Features: 102 cols | Saved → subject_05_features.parquet
+2026-07-01 11:06:23 | SleepSense | INFO | 
+[Subject 06] Generating synthetic data...
+2026-07-01 11:06:24 | SleepSense | INFO | [Subject 06] AHI=2.3 | Severity=None
+2026-07-01 11:06:34 | SleepSense | INFO | [Subject 06] Features: 102 cols | Saved → subject_06_features.parquet
+2026-07-01 11:06:34 | SleepSense | INFO | 
+[Subject 07] Generating synthetic data...
+2026-07-01 11:06:35 | SleepSense | INFO | [Subject 07] AHI=5.2 | Severity=Mild
+2026-07-01 11:06:46 | SleepSense | INFO | [Subject 07] Features: 102 cols | Saved → subject_07_features.parquet
+2026-07-01 11:06:46 | SleepSense | INFO | 
+[Subject 08] Generating synthetic data...
+2026-07-01 11:06:46 | SleepSense | INFO | [Subject 08] AHI=10.7 | Severity=Mild
+2026-07-01 11:06:57 | SleepSense | INFO | [Subject 08] Features: 102 cols | Saved → subject_08_features.parquet
+2026-07-01 11:06:57 | SleepSense | INFO | 
+[Subject 09] Generating synthetic data...
+2026-07-01 11:06:57 | SleepSense | INFO | [Subject 09] AHI=3.1 | Severity=None
+2026-07-01 11:07:08 | SleepSense | INFO | [Subject 09] Features: 102 cols | Saved → subject_09_features.parquet
+2026-07-01 11:07:08 | SleepSense | INFO | 
+Combining all subjects...
+2026-07-01 11:07:08 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:07:08 | SleepSense | INFO |   Synthetic Data Generation Complete!
+2026-07-01 11:07:08 | SleepSense | INFO |   Total epochs: 8,000
+2026-07-01 11:07:08 | SleepSense | INFO |   Features per epoch: 96
+2026-07-01 11:07:08 | SleepSense | INFO |   Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 11:07:08 | SleepSense | INFO |   Anomalous epochs: 2,272
+2026-07-01 11:07:08 | SleepSense | INFO |   Saved to: data\features
+2026-07-01 11:07:08 | SleepSense | INFO | ============================================================
+2026-07-01 11:07:08 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 11:07:08 | SleepSense | INFO | Subjects: 10
+2026-07-01 11:07:08 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 11:07:08 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:07:08 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 11:07:08 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 11:07:08 | SleepSense | INFO | ============================================================
+2026-07-01 11:07:08 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:07:08 | SleepSense | INFO |   LogisticRegression
+2026-07-01 11:07:08 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:07:08 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:09 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:07:09 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:10 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:07:10 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:11 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8675 | F1=0.3097
+2026-07-01 11:07:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:12 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0125 | F1=0.0123
+2026-07-01 11:07:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:13 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:07:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:14 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:07:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:15 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:07:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:16 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0900 | F1=0.0826
+2026-07-01 11:07:16 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:18 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0325 | F1=0.0315
+2026-07-01 11:07:18 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:20 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1300 | F1=0.1150
+2026-07-01 11:07:20 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 11:07:20 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7813
+2026-07-01 11:07:20 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5822
+2026-07-01 11:07:20 | SleepSense | INFO |     Accuracy (pooled)       : 0.5132
+2026-07-01 11:07:20 | SleepSense | INFO |     Per-class F1: None=0.325 | Mild=0.048 | Moderate=0.989 | Severe=0.966
+2026-07-01 11:07:21 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:07:21 | SleepSense | INFO |   RandomForest
+2026-07-01 11:07:21 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:07:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:26 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 11:07:26 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:31 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:07:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:36 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 11:07:37 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:42 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 11:07:42 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:46 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 11:07:46 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:47 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 11:07:47 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:48 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:07:48 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:49 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 11:07:50 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:51 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 11:07:51 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:52 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 11:07:52 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 11:07:52 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 11:07:52 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 11:07:52 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 11:07:52 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 11:07:52 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:07:52 | SleepSense | INFO |   XGBoost
+2026-07-01 11:07:52 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:07:52 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:56 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 11:07:56 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:07:59 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:08:00 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:04 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:08:04 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:08 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7412 | F1=0.4257
+2026-07-01 11:08:09 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:13 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9912 | F1=0.4978
+2026-07-01 11:08:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:16 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0200 | F1=0.0196
+2026-07-01 11:08:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:20 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:08:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:25 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:08:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:29 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9450 | F1=0.4859
+2026-07-01 11:08:29 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:33 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1663 | F1=0.1426
+2026-07-01 11:08:33 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 11:08:33 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6988
+2026-07-01 11:08:33 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5594
+2026-07-01 11:08:33 | SleepSense | INFO |     Accuracy (pooled)       : 0.4900
+2026-07-01 11:08:33 | SleepSense | INFO |     Per-class F1: None=0.305 | Mild=0.279 | Moderate=0.679 | Severe=0.975
+2026-07-01 11:08:33 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:08:33 | SleepSense | INFO |   LightGBM
+2026-07-01 11:08:33 | SleepSense | INFO | 
+  [LightGBM] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:08:33 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:38 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0063 | F1=0.0031
+2026-07-01 11:08:38 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:43 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:08:43 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:47 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.7762 | F1=0.4370
+2026-07-01 11:08:48 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:53 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.8037 | F1=0.4456
+2026-07-01 11:08:53 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:08:57 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9587 | F1=0.4895
+2026-07-01 11:08:58 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:09:02 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0187 | F1=0.0184
+2026-07-01 11:09:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:09:07 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:09:07 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:09:12 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:09:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:09:17 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.6900 | F1=0.4083
+2026-07-01 11:09:18 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:09:22 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.8137 | F1=0.2991
+2026-07-01 11:09:22 | SleepSense | INFO | 
+  [LightGBM] LOSO Pooled Results:
+2026-07-01 11:09:22 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6883
+2026-07-01 11:09:22 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5545
+2026-07-01 11:09:22 | SleepSense | INFO |     Accuracy (pooled)       : 0.5068
+2026-07-01 11:09:22 | SleepSense | INFO |     Per-class F1: None=0.465 | Mild=0.238 | Moderate=0.605 | Severe=0.910
+2026-07-01 11:09:22 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 11:09:22 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 11:09:22 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 11:09:22 | SleepSense | INFO |   LogisticRegression        0.7813    0.5822    0.5132
+2026-07-01 11:09:22 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 11:09:22 | SleepSense | INFO |   XGBoost                   0.6988    0.5594    0.4900
+2026-07-01 11:09:22 | SleepSense | INFO |   LightGBM                  0.6883    0.5545    0.5068
+2026-07-01 11:09:23 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 11:09:24 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:09:24 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 11:09:24 | SleepSense | INFO | ============================================================
+2026-07-01 11:09:24 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 11:09:24 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 11:09:24 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 11:09:25 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 11:09:25 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 11:09:25 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 11:09:25 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 11:09:27 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 11:09:31 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52140 | Val: 0.46224
+2026-07-01 11:09:34 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47230 | Val: 0.41557
+2026-07-01 11:09:38 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45094 | Val: 0.39981
+2026-07-01 11:09:42 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43668 | Val: 0.37398
+2026-07-01 11:09:46 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42224 | Val: 0.37142
+2026-07-01 11:09:46 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37142
+2026-07-01 11:09:46 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38910
+2026-07-01 11:09:46 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 11:09:46 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 11:09:46 | SleepSense | INFO | Anomaly Eval → Precision: 0.780 | Recall: 1.000 | F1: 0.876
+2026-07-01 11:09:46 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 11:09:46 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:09:46 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 11:09:46 | SleepSense | INFO | ============================================================
+2026-07-01 11:09:46 | SleepSense | INFO | 
+             Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+LogisticRegression           0.7813      0.5822         0.5031    0.5132   0.3255   0.0483       0.9892     0.9657
+      RandomForest           0.7005      0.4049         0.3639    0.3432   0.3299   0.0700       0.4891     0.7307
+           XGBoost           0.6988      0.5594         0.5059    0.4900   0.3050   0.2790       0.6788     0.9750
+          LightGBM           0.6883      0.5545         0.5140    0.5068   0.4654   0.2381       0.6045     0.9100
+2026-07-01 11:16:16 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:16:16 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 11:16:16 | SleepSense | INFO |   Mode: REAL
+2026-07-01 11:16:16 | SleepSense | INFO | ============================================================
+2026-07-01 11:16:16 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:16:16 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 11:16:16 | SleepSense | INFO | ============================================================
+2026-07-01 11:16:16 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-07-01 11:16:16 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 11:16:16 | SleepSense | INFO | Subjects: 10
+2026-07-01 11:16:16 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 11:16:16 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:16:16 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 11:16:16 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 11:16:16 | SleepSense | INFO | ============================================================
+2026-07-01 11:16:16 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:16:16 | SleepSense | INFO |   LogisticRegression
+2026-07-01 11:16:16 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:16:18 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:19 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:20 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:22 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8738 | F1=0.3109
+2026-07-01 11:16:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:22 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0112 | F1=0.0111
+2026-07-01 11:16:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:23 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:23 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:24 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:16:24 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:24 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:24 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:25 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0825 | F1=0.0762
+2026-07-01 11:16:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:26 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0338 | F1=0.0326
+2026-07-01 11:16:26 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:26 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1275 | F1=0.1131
+2026-07-01 11:16:26 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 11:16:26 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7815
+2026-07-01 11:16:26 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5820
+2026-07-01 11:16:26 | SleepSense | INFO |     Accuracy (pooled)       : 0.5129
+2026-07-01 11:16:26 | SleepSense | INFO |     Per-class F1: None=0.324 | Mild=0.046 | Moderate=0.990 | Severe=0.967
+2026-07-01 11:16:26 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:16:26 | SleepSense | INFO |   RandomForest
+2026-07-01 11:16:26 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:16:26 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:27 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 11:16:27 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:28 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:28 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:29 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 11:16:29 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:29 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 11:16:30 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:30 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 11:16:30 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:31 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 11:16:31 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:32 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:16:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:33 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 11:16:33 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:34 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 11:16:34 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:35 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 11:16:35 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 11:16:35 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 11:16:35 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 11:16:35 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 11:16:35 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 11:16:35 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:16:35 | SleepSense | INFO |   XGBoost
+2026-07-01 11:16:35 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:16:35 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:36 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 11:16:37 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:38 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:38 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:40 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:16:40 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:42 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7113 | F1=0.4156
+2026-07-01 11:16:42 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:44 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9850 | F1=0.4962
+2026-07-01 11:16:44 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:46 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0175 | F1=0.0172
+2026-07-01 11:16:46 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:47 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:16:47 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:49 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:16:49 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:51 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9425 | F1=0.4852
+2026-07-01 11:16:51 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:16:53 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1437 | F1=0.1257
+2026-07-01 11:16:53 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 11:16:53 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6968
+2026-07-01 11:16:53 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5540
+2026-07-01 11:16:53 | SleepSense | INFO |     Accuracy (pooled)       : 0.4836
+2026-07-01 11:16:53 | SleepSense | INFO |     Per-class F1: None=0.289 | Mild=0.276 | Moderate=0.676 | Severe=0.975
+2026-07-01 11:16:53 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 11:16:53 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 11:16:53 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 11:16:53 | SleepSense | INFO |   LogisticRegression        0.7815    0.5820    0.5129
+2026-07-01 11:16:53 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 11:16:53 | SleepSense | INFO |   XGBoost                   0.6968    0.5540    0.4836
+2026-07-01 11:16:54 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 11:16:55 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:16:55 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 11:16:55 | SleepSense | INFO | ============================================================
+2026-07-01 11:16:55 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 11:16:55 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 11:16:55 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 11:16:55 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 11:16:55 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 11:16:55 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 11:16:55 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 11:16:57 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 11:16:59 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52161 | Val: 0.46250
+2026-07-01 11:17:01 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47178 | Val: 0.41615
+2026-07-01 11:17:03 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45104 | Val: 0.39966
+2026-07-01 11:17:05 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43656 | Val: 0.37494
+2026-07-01 11:17:08 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42325 | Val: 0.37123
+2026-07-01 11:17:08 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37123
+2026-07-01 11:17:08 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38850
+2026-07-01 11:17:08 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 11:17:08 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 11:17:08 | SleepSense | INFO | Anomaly Eval → Precision: 0.782 | Recall: 1.000 | F1: 0.878
+2026-07-01 11:17:08 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 11:17:08 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:17:08 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 11:17:08 | SleepSense | INFO | ============================================================
+2026-07-01 11:17:08 | SleepSense | INFO | 
+             Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+LogisticRegression           0.7815      0.5820         0.5026    0.5129   0.3243   0.0459       0.9904     0.9674
+      RandomForest           0.7005      0.4049         0.3639    0.3432   0.3299   0.0700       0.4891     0.7307
+           XGBoost           0.6968      0.5540         0.4997    0.4836   0.2893   0.2756       0.6760     0.9750
+2026-07-01 11:19:09 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:19:09 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 11:19:09 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 11:19:09 | SleepSense | INFO | ============================================================
+2026-07-01 11:19:09 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:19:09 | SleepSense | INFO |   LogisticRegression
+2026-07-01 11:19:09 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:19:10 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:11 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:11 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:11 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:12 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8738 | F1=0.3109
+2026-07-01 11:19:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:12 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0112 | F1=0.0111
+2026-07-01 11:19:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:13 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:13 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:19:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:14 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:15 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0825 | F1=0.0762
+2026-07-01 11:19:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:16 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0338 | F1=0.0326
+2026-07-01 11:19:16 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:16 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1275 | F1=0.1131
+2026-07-01 11:19:16 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 11:19:16 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7815
+2026-07-01 11:19:16 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5820
+2026-07-01 11:19:16 | SleepSense | INFO |     Accuracy (pooled)       : 0.5129
+2026-07-01 11:19:16 | SleepSense | INFO |     Per-class F1: None=0.324 | Mild=0.046 | Moderate=0.990 | Severe=0.967
+2026-07-01 11:19:16 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:19:16 | SleepSense | INFO |   RandomForest
+2026-07-01 11:19:16 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:19:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:17 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 11:19:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:18 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:18 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:19 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 11:19:19 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:20 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 11:19:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:20 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 11:19:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:21 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 11:19:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:22 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:19:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:23 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 11:19:23 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:24 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 11:19:24 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:25 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 11:19:25 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 11:19:25 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 11:19:25 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 11:19:25 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 11:19:25 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 11:19:25 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:19:25 | SleepSense | INFO |   XGBoost
+2026-07-01 11:19:25 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:19:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:28 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 11:19:28 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:29 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:30 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:31 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:19:31 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:33 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7113 | F1=0.4156
+2026-07-01 11:19:33 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:35 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9850 | F1=0.4962
+2026-07-01 11:19:35 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:37 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0175 | F1=0.0172
+2026-07-01 11:19:37 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:39 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:19:39 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:40 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:19:41 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:43 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9425 | F1=0.4852
+2026-07-01 11:19:43 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:19:45 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1437 | F1=0.1257
+2026-07-01 11:19:45 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 11:19:45 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6968
+2026-07-01 11:19:45 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5540
+2026-07-01 11:19:45 | SleepSense | INFO |     Accuracy (pooled)       : 0.4836
+2026-07-01 11:19:45 | SleepSense | INFO |     Per-class F1: None=0.289 | Mild=0.276 | Moderate=0.676 | Severe=0.975
+2026-07-01 11:19:45 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 11:19:45 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 11:19:45 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 11:19:45 | SleepSense | INFO |   LogisticRegression        0.7815    0.5820    0.5129
+2026-07-01 11:19:45 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 11:19:45 | SleepSense | INFO |   XGBoost                   0.6968    0.5540    0.4836
+2026-07-01 11:19:45 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 11:22:12 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:22:12 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-07-01 11:22:12 | SleepSense | INFO |   Mode: REAL
+2026-07-01 11:22:12 | SleepSense | INFO | ============================================================
+2026-07-01 11:22:12 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:22:12 | SleepSense | INFO |   Stages 1–3: Data Loading & Feature Extraction
+2026-07-01 11:22:12 | SleepSense | INFO | ============================================================
+2026-07-01 11:22:12 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-07-01 11:22:12 | SleepSense | INFO | 
+Dataset: 8,000 epochs × 97 features
+2026-07-01 11:22:12 | SleepSense | INFO | Subjects: 10
+2026-07-01 11:22:12 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-07-01 11:22:12 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:22:12 | SleepSense | INFO |   Stage 4: Classification
+2026-07-01 11:22:12 | SleepSense | INFO |   Strategy: LOSO on subject-level aggregated features
+2026-07-01 11:22:12 | SleepSense | INFO | ============================================================
+2026-07-01 11:22:12 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:22:12 | SleepSense | INFO |   LogisticRegression
+2026-07-01 11:22:12 | SleepSense | INFO | 
+  [LogisticRegression] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:22:12 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:13 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:13 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:13 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:14 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.8675 | F1=0.3097
+2026-07-01 11:22:14 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:15 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.0125 | F1=0.0123
+2026-07-01 11:22:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:15 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:15 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:16 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:22:16 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:16 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:16 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:17 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0900 | F1=0.0826
+2026-07-01 11:22:17 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:18 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.0325 | F1=0.0315
+2026-07-01 11:22:18 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:18 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1300 | F1=0.1150
+2026-07-01 11:22:18 | SleepSense | INFO | 
+  [LogisticRegression] LOSO Pooled Results:
+2026-07-01 11:22:18 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7813
+2026-07-01 11:22:18 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5822
+2026-07-01 11:22:18 | SleepSense | INFO |     Accuracy (pooled)       : 0.5132
+2026-07-01 11:22:18 | SleepSense | INFO |     Per-class F1: None=0.325 | Mild=0.048 | Moderate=0.989 | Severe=0.966
+2026-07-01 11:22:19 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:22:19 | SleepSense | INFO |   RandomForest
+2026-07-01 11:22:19 | SleepSense | INFO | 
+  [RandomForest] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:22:19 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:19 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.1025 | F1=0.0930
+2026-07-01 11:22:19 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:20 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:20 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:21 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.1512 | F1=0.1314
+2026-07-01 11:22:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:21 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.9888 | F1=0.4972
+2026-07-01 11:22:21 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:22 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.8213 | F1=0.3006
+2026-07-01 11:22:22 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:23 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0912 | F1=0.0557
+2026-07-01 11:22:23 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:24 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:22:24 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:24 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0013 | F1=0.0012
+2026-07-01 11:22:24 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:25 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.1225 | F1=0.1091
+2026-07-01 11:22:25 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:26 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1537 | F1=0.1333
+2026-07-01 11:22:26 | SleepSense | INFO | 
+  [RandomForest] LOSO Pooled Results:
+2026-07-01 11:22:26 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.7005
+2026-07-01 11:22:26 | SleepSense | INFO |     F1 (macro, pooled)      : 0.4049
+2026-07-01 11:22:26 | SleepSense | INFO |     Accuracy (pooled)       : 0.3432
+2026-07-01 11:22:26 | SleepSense | INFO |     Per-class F1: None=0.330 | Mild=0.070 | Moderate=0.489 | Severe=0.731
+2026-07-01 11:22:26 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:22:26 | SleepSense | INFO |   XGBoost
+2026-07-01 11:22:26 | SleepSense | INFO | 
+  [XGBoost] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:22:26 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:29 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0362 | F1=0.0233
+2026-07-01 11:22:29 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:31 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:31 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:32 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:32 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:34 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.7412 | F1=0.4257
+2026-07-01 11:22:34 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:36 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9912 | F1=0.4978
+2026-07-01 11:22:36 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:38 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0200 | F1=0.0196
+2026-07-01 11:22:38 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:40 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:22:40 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:41 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:22:41 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:43 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.9450 | F1=0.4859
+2026-07-01 11:22:43 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:45 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.1663 | F1=0.1426
+2026-07-01 11:22:45 | SleepSense | INFO | 
+  [XGBoost] LOSO Pooled Results:
+2026-07-01 11:22:45 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6988
+2026-07-01 11:22:45 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5594
+2026-07-01 11:22:45 | SleepSense | INFO |     Accuracy (pooled)       : 0.4900
+2026-07-01 11:22:45 | SleepSense | INFO |     Per-class F1: None=0.305 | Mild=0.279 | Moderate=0.679 | Severe=0.975
+2026-07-01 11:22:45 | SleepSense | INFO | 
+──────────────────────────────────────────────────
+2026-07-01 11:22:45 | SleepSense | INFO |   LightGBM
+2026-07-01 11:22:45 | SleepSense | INFO | 
+  [LightGBM] Leave-One-Subject-Out CV (10 folds, pooled evaluation)
+2026-07-01 11:22:45 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:47 | SleepSense | INFO |   Fold 1/10: held-out=ucddb0 (Moderate) | Acc=0.0063 | F1=0.0031
+2026-07-01 11:22:48 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:50 | SleepSense | INFO |   Fold 2/10: held-out=ucddb1 (Severe) | Acc=1.0000 | F1=1.0000
+2026-07-01 11:22:50 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:52 | SleepSense | INFO |   Fold 3/10: held-out=ucddb2 (Severe) | Acc=0.7762 | F1=0.4370
+2026-07-01 11:22:52 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:55 | SleepSense | INFO |   Fold 4/10: held-out=ucddb3 (None) | Acc=0.8037 | F1=0.4456
+2026-07-01 11:22:55 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:22:57 | SleepSense | INFO |   Fold 5/10: held-out=ucddb4 (Moderate) | Acc=0.9587 | F1=0.4895
+2026-07-01 11:22:58 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:23:00 | SleepSense | INFO |   Fold 6/10: held-out=ucddb5 (Mild) | Acc=0.0187 | F1=0.0184
+2026-07-01 11:23:00 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:23:02 | SleepSense | INFO |   Fold 7/10: held-out=ucddb6 (None) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:23:02 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:23:04 | SleepSense | INFO |   Fold 8/10: held-out=ucddb7 (Mild) | Acc=0.0000 | F1=0.0000
+2026-07-01 11:23:04 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:23:10 | SleepSense | INFO |   Fold 9/10: held-out=ucddb8 (Mild) | Acc=0.6900 | F1=0.4083
+2026-07-01 11:23:10 | SleepSense | INFO | SMOTE: 7200 → 9600 samples | Class dist: [2400 2400 2400 2400]
+2026-07-01 11:23:17 | SleepSense | INFO |   Fold 10/10: held-out=ucddb9 (None) | Acc=0.8137 | F1=0.2991
+2026-07-01 11:23:17 | SleepSense | INFO | 
+  [LightGBM] LOSO Pooled Results:
+2026-07-01 11:23:17 | SleepSense | INFO |     ROC-AUC (macro, pooled) : 0.6883
+2026-07-01 11:23:17 | SleepSense | INFO |     F1 (macro, pooled)      : 0.5545
+2026-07-01 11:23:17 | SleepSense | INFO |     Accuracy (pooled)       : 0.5068
+2026-07-01 11:23:17 | SleepSense | INFO |     Per-class F1: None=0.465 | Mild=0.238 | Moderate=0.605 | Severe=0.910
+2026-07-01 11:23:17 | SleepSense | INFO | 
+  ── Classification Summary (LOSO Pooled) ──
+2026-07-01 11:23:17 | SleepSense | INFO |   Model                    ROC-AUC  F1-macro  Accuracy
+2026-07-01 11:23:17 | SleepSense | INFO |   ────────────────────────────────────────────────────
+2026-07-01 11:23:17 | SleepSense | INFO |   LogisticRegression        0.7813    0.5822    0.5132
+2026-07-01 11:23:17 | SleepSense | INFO |   RandomForest              0.7005    0.4049    0.3432
+2026-07-01 11:23:17 | SleepSense | INFO |   XGBoost                   0.6988    0.5594    0.4900
+2026-07-01 11:23:17 | SleepSense | INFO |   LightGBM                  0.6883    0.5545    0.5068
+2026-07-01 11:23:18 | SleepSense | INFO | Built subject-level feature matrix: 10 subjects × 501 features
+2026-07-01 11:23:19 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:23:19 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-07-01 11:23:19 | SleepSense | INFO | ============================================================
+2026-07-01 11:23:19 | SleepSense | INFO | Anomaly detection — train: 6400 epochs, test: 1600 epochs, 96 features
+2026-07-01 11:23:19 | SleepSense | INFO | Calibrated contamination=0.217, AE threshold percentile=78.3 (observed train anomaly rate=0.217)
+2026-07-01 11:23:19 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-07-01 11:23:20 | SleepSense | INFO | IsolationForest fitted on 6400 samples × 96 features
+2026-07-01 11:23:20 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-07-01 11:23:20 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-07-01 11:23:20 | SleepSense | INFO | Training autoencoder on 5011 normal epochs (excluded 1389 flagged anomalies from AE training)
+2026-07-01 11:23:22 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.88460 | Val: 0.76941
+2026-07-01 11:23:26 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.52140 | Val: 0.46224
+2026-07-01 11:23:29 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.47230 | Val: 0.41557
+2026-07-01 11:23:31 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.45094 | Val: 0.39981
+2026-07-01 11:23:32 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.43668 | Val: 0.37398
+2026-07-01 11:23:36 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.42224 | Val: 0.37142
+2026-07-01 11:23:36 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.37142
+2026-07-01 11:23:36 | SleepSense | INFO | [Autoencoder] Threshold set at 78.296875th percentile: 0.38910
+2026-07-01 11:23:36 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-07-01 11:23:36 | SleepSense | INFO | Anomaly Eval → Precision: 0.892 | Recall: 0.977 | F1: 0.933
+2026-07-01 11:23:36 | SleepSense | INFO | Anomaly Eval → Precision: 0.780 | Recall: 1.000 | F1: 0.876
+2026-07-01 11:23:36 | SleepSense | INFO | Anomaly Eval → Precision: 1.000 | Recall: 0.394 | F1: 0.565
+2026-07-01 11:23:36 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:23:36 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-07-01 11:23:36 | SleepSense | INFO | ============================================================
+2026-07-01 11:23:36 | SleepSense | INFO | 
+             Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+LogisticRegression           0.7813      0.5822         0.5031    0.5132   0.3255   0.0483       0.9892     0.9657
+      RandomForest           0.7005      0.4049         0.3639    0.3432   0.3299   0.0700       0.4891     0.7307
+           XGBoost           0.6988      0.5594         0.5059    0.4900   0.3050   0.2790       0.6788     0.9750
+          LightGBM           0.6883      0.5545         0.5140    0.5068   0.4654   0.2381       0.6045     0.9100
+2026-07-01 11:23:36 | SleepSense | INFO | Results saved → models/results/
+2026-07-01 11:23:37 | SleepSense | INFO | ROC curves saved → models/results/roc_curves.html
+2026-07-01 11:23:37 | SleepSense | INFO | 
+============================================================
+2026-07-01 11:23:37 | SleepSense | INFO |   Pipeline complete in 1.4 minutes
+2026-07-01 11:23:37 | SleepSense | INFO |   Results → models/results/
+2026-07-01 11:23:37 | SleepSense | INFO | ============================================================
+
