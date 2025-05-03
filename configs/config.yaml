@@ -12,34 +12,41 @@ paths:
   models_results: "models/results"
 
 physionet:
-  base_url: "https://physionet.org/files/sleep-edfx/1.0.0"
-  cassette_dir: "sleep-cassette"
-  telemetry_dir: "sleep-telemetry"
-  # Start with 10 subjects for dev, increase to 78 for full run
-  max_subjects: 10
-  subject_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  # Real data source: St. Vincent's University Hospital / UCD Sleep Apnea
+  # Database (UCDDB), https://physionet.org/content/ucddb/1.0.0/ — chosen
+  # over Sleep-EDF because Sleep-EDF has no SpO2 channel and no apnea/AHI
+  # annotations at all (healthy-volunteer sleep-staging dataset only).
+  # UCDDB is a real sleep-disordered-breathing cohort with scored
+  # apnea/hypopnea events and a SpO2 channel. Subjects are auto-discovered
+  # from whatever ucddbNNN.rec/_respevt.txt/_stage.txt triplets exist in
+  # paths.raw_data — there is no fixed subject list to maintain here.
+  dataset: "ucddb"
+  base_url: "https://physionet.org/files/ucddb/1.0.0"
 
 signals:
   target_channels:
-    - "EEG Fpz-Cz"
-    - "EEG Pz-Oz"
-    - "EOG horizontal"
-    - "Resp oro-nasal"
-    - "EMG submental"
-    - "Temp rectal"
-    - "Event marker"
-  spo2_channel: "SaO2"
-  airflow_channel: "Resp oro-nasal"
-  eeg_channels: ["EEG Fpz-Cz", "EEG Pz-Oz"]
-  sampling_rate: 100  # Hz — Sleep-EDF standard
+    - "C3A2"
+    - "C4A1"
+    - "Lefteye"
+    - "RightEye"
+    - "EMG"
+    - "Flow"
+    - "SpO2"
+    - "ribcage"
+    - "abdo"
+  spo2_channel: "SpO2"
+  airflow_channel: "Flow"
+  eeg_channels: ["C3A2", "C4A1"]
+  emg_channel: "EMG"
+  sampling_rate: 128  # Hz — UCDDB standard (all channels read at common rate via MNE)
 
 preprocessing:
   epoch_duration: 30        # seconds — standard in sleep medicine
   overlap: 0                # seconds overlap between epochs
-  artifact_threshold: 3.5   # z-score threshold for artifact rejection
+  artifact_threshold: 3.5   # robust z-score threshold for artifact rejection
   interpolation_method: "linear"
   min_valid_fraction: 0.7   # min fraction of valid samples per epoch
-  bandpass_low: 0.5         # Hz
+  bandpass_low: 0.5         # Hz (applied to EEG/EOG/EMG only — see preprocessor.py)
   bandpass_high: 45.0       # Hz
   notch_freq: 50.0          # Hz (powerline noise — India/EU standard)
 
