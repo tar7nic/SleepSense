@@ -50,14 +50,41 @@ SEVERITY_LABELS = ["None", "Mild", "Moderate", "Severe"]
 
 # ── Signal Generators ─────────────────────────────────────────────────────────
 
-def generate_spo2_signal(n_samples: int, severity: str, rng: np.random.Generator) -> np.ndarray:
+def generate_spo2_signal(n_samples: int, severity: str, rng: np.random.Generator,
+                          ahi: float = None, subject_jitter: dict = None) -> np.ndarray:
     """
     Generate realistic SpO2 signal with desaturation events.
-    Severity determines frequency and depth of desaturations.
+
+    Severity-derived parameters are now CONTINUOUS functions of AHI (with
+    per-subject jitter) rather than fixed per-class constants. Previously
+    every subject in a severity bucket shared near-identical base_spo2 /
+    desat_prob values with only small per-epoch noise, which made the four
+    classes almost linearly separable in feature space (any model trivially
+    hits ~1.0 ROC-AUC/F1). Real AHI-severity boundaries are not that clean,
+    so we interpolate smoothly across AHI and add subject-level jitter to
+    produce realistic class overlap near the None/Mild/Moderate/Severe
+    boundaries.
     """
-    # Base SpO2 level
-    base_spo2 = {"None": 97.5, "Mild": 96.5, "Moderate": 95.0, "Severe": 93.0}[severity]
-    noise_std = {"None": 0.3, "Mild": 0.5, "Moderate": 0.7, "Severe": 1.0}[severity]
+    subject_jitter = subject_jitter or {}
+    base_offset = subject_jitter.get("base_offset", 0.0)
+    noise_mult = subject_jitter.get("noise_mult", 1.0)
+    desat_prob_mult = subject_jitter.get("desat_prob_mult", 1.0)
+    desat_depth_mult = subject_jitter.get("desat_depth_mult", 1.0)
+
+    if ahi is None:
+        lo, hi = SEVERITY_AHI_RANGES[severity]
+        ahi = (lo + hi) / 2
+
+    # Continuous interpolation across the clinical AHI range (0-80) instead
+    # of a hard per-class lookup table. Higher AHI -> lower base SpO2,
+    # more variable signal, more frequent/deeper desaturations — but as a
+    # smooth curve, so subjects near a class boundary genuinely overlap.
+    ahi_frac = np.clip(ahi / 80.0, 0.0, 1.0)
+    base_spo2 = (97.8 - 5.5 * ahi_frac) + base_offset
+    noise_std = (0.3 + 1.0 * ahi_frac) * noise_mult
+    desat_prob = np.clip((0.06 + 0.65 * ahi_frac) * desat_prob_mult, 0.02, 0.95)
+    desat_depth_lo = (1.0 + 8.0 * ahi_frac) * desat_depth_mult
+    desat_depth_hi = desat_depth_lo + (2.0 + 8.0 * ahi_frac) * desat_depth_mult
 
     spo2 = base_spo2 + rng.normal(0, noise_std, n_samples)
 
@@ -65,17 +92,13 @@ def generate_spo2_signal(n_samples: int, severity: str, rng: np.random.Generator
     t = np.linspace(0, EPOCH_DURATION, n_samples)
     spo2 += 0.3 * np.sin(2 * np.pi * 0.2 * t)
 
-    # Desaturation events (severity-dependent)
-    desat_prob = {"None": 0.05, "Mild": 0.15, "Moderate": 0.30, "Severe": 0.50}[severity]
-    desat_depth = {"None": (1, 3), "Mild": (3, 6), "Moderate": (5, 10), "Severe": (8, 18)}[severity]
-
     if rng.random() < desat_prob:
         # Insert 1–3 desaturation events
         n_events = rng.integers(1, 4)
         for _ in range(n_events):
             start = rng.integers(0, max(1, n_samples - 200))
             duration = rng.integers(50, 200)
-            depth = rng.uniform(*desat_depth)
+            depth = rng.uniform(desat_depth_lo, desat_depth_hi)
             # Smooth desaturation curve
             event = np.zeros(min(duration, n_samples - start))
             half = len(event) // 2
@@ -128,11 +151,23 @@ def generate_eeg_signal(n_samples: int, sleep_stage: int, rng: np.random.Generat
     return signal * 1e-5  # Scale to realistic EEG amplitude (~µV order)
 
 
-def generate_respiratory_signal(n_samples: int, severity: str, rng: np.random.Generator) -> np.ndarray:
-    """Generate airflow-like respiratory signal."""
+def generate_respiratory_signal(n_samples: int, severity: str, rng: np.random.Generator,
+                                 ahi: float = None, subject_jitter: dict = None) -> np.ndarray:
+    """Generate airflow-like respiratory signal. Continuous in AHI (see
+    generate_spo2_signal docstring for why this replaced fixed lookups)."""
+    subject_jitter = subject_jitter or {}
+    rate_offset = subject_jitter.get("resp_rate_offset", 0.0)
+    irregular_mult = subject_jitter.get("resp_irregular_mult", 1.0)
+    apnea_prob_mult = subject_jitter.get("apnea_prob_mult", 1.0)
+
+    if ahi is None:
+        lo, hi = SEVERITY_AHI_RANGES[severity]
+        ahi = (lo + hi) / 2
+    ahi_frac = np.clip(ahi / 80.0, 0.0, 1.0)
+
     t = np.linspace(0, EPOCH_DURATION, n_samples)
-    base_rate = {"None": 0.25, "Mild": 0.22, "Moderate": 0.20, "Severe": 0.18}[severity]
-    irregular = {"None": 0.02, "Mild": 0.05, "Moderate": 0.10, "Severe": 0.20}[severity]
+    base_rate = (0.26 - 0.08 * ahi_frac) + rate_offset
+    irregular = (0.02 + 0.20 * ahi_frac) * irregular_mult
 
     # Base breathing pattern
     freq_variation = rng.normal(base_rate, irregular, 5)
@@ -144,8 +179,10 @@ def generate_respiratory_signal(n_samples: int, severity: str, rng: np.random.Ge
         t_seg = t[seg_start:seg_end]
         sig[seg_start:seg_end] = np.sin(2 * np.pi * max(0.05, freq) * t_seg + phase)
 
-    # Apnea events for moderate/severe
-    if severity in ("Moderate", "Severe") and rng.random() < 0.4:
+    # Apnea events, probability scales continuously with AHI instead of a
+    # hard Moderate/Severe-only rule
+    apnea_prob = np.clip((0.05 + 0.55 * ahi_frac) * apnea_prob_mult, 0.0, 0.95)
+    if rng.random() < apnea_prob:
         n_apneas = rng.integers(1, 4)
         for _ in range(n_apneas):
             start = rng.integers(0, max(1, n_samples - 300))
@@ -179,6 +216,20 @@ def generate_subject(subject_id: int, n_epochs: int = EPOCHS_PER_SUBJECT) -> dic
     lo, hi = SEVERITY_AHI_RANGES[severity]
     ahi = round(float(rng.uniform(lo, hi)), 1)
 
+    # Per-subject jitter so two subjects of the same severity bucket don't
+    # produce near-identical signal statistics (this, plus making the
+    # signal generators continuous functions of AHI, is what prevents the
+    # severity classes from being trivially/perfectly separable).
+    subject_jitter = {
+        "base_offset": rng.normal(0, 0.6),
+        "noise_mult": rng.uniform(0.7, 1.4),
+        "desat_prob_mult": rng.uniform(0.6, 1.5),
+        "desat_depth_mult": rng.uniform(0.7, 1.3),
+        "resp_rate_offset": rng.normal(0, 0.015),
+        "resp_irregular_mult": rng.uniform(0.7, 1.4),
+        "apnea_prob_mult": rng.uniform(0.6, 1.5),
+    }
+
     # Sleep stage sequence (realistic architecture)
     # Rough distribution: W(10%), N1(5%), N2(50%), N3(20%), REM(15%)
     stage_probs = [0.10, 0.05, 0.50, 0.20, 0.15]
@@ -193,10 +244,12 @@ def generate_subject(subject_id: int, n_epochs: int = EPOCHS_PER_SUBJECT) -> dic
     }
 
     for i in range(n_epochs):
-        epochs_data["SpO2"][i]      = generate_spo2_signal(SAMPLES_PER_EPOCH, severity, rng)
+        epochs_data["SpO2"][i]      = generate_spo2_signal(SAMPLES_PER_EPOCH, severity, rng,
+                                                             ahi=ahi, subject_jitter=subject_jitter)
         epochs_data["EEG_FpzCz"][i] = generate_eeg_signal(SAMPLES_PER_EPOCH, stages[i], rng)
         epochs_data["EEG_PzOz"][i]  = generate_eeg_signal(SAMPLES_PER_EPOCH, stages[i], rng)
-        epochs_data["Resp"][i]       = generate_respiratory_signal(SAMPLES_PER_EPOCH, severity, rng)
+        epochs_data["Resp"][i]       = generate_respiratory_signal(SAMPLES_PER_EPOCH, severity, rng,
+                                                                     ahi=ahi, subject_jitter=subject_jitter)
         epochs_data["EMG"][i]        = generate_emg_signal(SAMPLES_PER_EPOCH, stages[i], rng)
 
     return {
