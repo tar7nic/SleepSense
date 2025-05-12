@@ -59,10 +59,13 @@ def compute_classification_metrics(
     f1_per = f1_score(y_true, y_pred, average=None, zero_division=0)
     cm = confusion_matrix(y_true, y_pred)
 
-    roc_auc = 0.0
-    if y_prob is not None:
+    roc_auc = float("nan")
+    if y_prob is not None and len(np.unique(y_true)) >= 2:
         try:
-            roc_auc = float(roc_auc_score(y_true, y_prob, multi_class="ovr", average="macro"))
+            roc_auc = float(roc_auc_score(
+                y_true, y_prob, multi_class="ovr", average="macro",
+                labels=np.arange(len(label_names))
+            ))
         except Exception:
             pass
 
@@ -292,9 +295,10 @@ def model_comparison_report(all_results: Dict) -> pd.DataFrame:
     """
     rows = []
     for name, m in all_results.items():
+        roc_auc_val = m.get("roc_auc_macro")
         row = {
             "Model": name,
-            "ROC-AUC (macro)": round(m.get("roc_auc_macro", 0.0), 4),
+            "ROC-AUC (macro)": round(roc_auc_val, 4) if roc_auc_val is not None and not pd.isna(roc_auc_val) else float("nan"),
             "F1 (macro)": round(m.get("f1_macro", 0.0), 4),
             "F1 (weighted)": round(m.get("f1_weighted", 0.0), 4),
             "Accuracy": round(m.get("accuracy", 0.0), 4),
@@ -305,7 +309,9 @@ def model_comparison_report(all_results: Dict) -> pd.DataFrame:
             row[f"F1-{cls}"] = round(f1_per.get(cls, 0.0), 4)
         rows.append(row)
 
-    df = pd.DataFrame(rows).sort_values("ROC-AUC (macro)", ascending=False).reset_index(drop=True)
+    df = pd.DataFrame(rows).sort_values(
+        "ROC-AUC (macro)", ascending=False, na_position="last"
+    ).reset_index(drop=True)
     return df
 
 
@@ -357,6 +363,8 @@ def save_all_results(
 
     serializable = {}
     for name, m in all_metrics.items():
+        if not isinstance(m, dict):
+            continue
         serializable[name] = {k: serialize(v) if not isinstance(v, (dict, list, str, int, float, bool, type(None))) else v
                                for k, v in m.items()}
 
