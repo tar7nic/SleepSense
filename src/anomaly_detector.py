@@ -301,20 +301,36 @@ def run_anomaly_detection(
     df: pd.DataFrame,
     spo2_feature_cols: List[str] = None,
     save_dir: str = None,
+    test_size: float = 0.2,
+    random_state: int = 42,
 ) -> Dict:
     """
     Full anomaly detection pipeline on feature DataFrame.
+
+    Fixes vs. the original version:
+      1. Fits on a TRAIN split and evaluates on a separate held-out TEST
+         split (previously fit() and evaluate() used the same full df,
+         which inflates/misrepresents both precision and recall).
+      2. Trains the autoencoder only on epochs flagged as NORMAL in the
+         training split, matching its intended design (previously it
+         trained on all epochs including anomalies, which shrinks the
+         reconstruction-error gap between normal and anomalous epochs).
+      3. Calibrates contamination / threshold percentile to the actual
+         observed anomaly rate in the training data instead of a fixed
+         95th percentile / 10% contamination, which was capping detected
+         anomalies far below the true anomaly rate and silently capping
+         recall.
 
     Returns dict with:
       - if_scores, if_predictions
       - ae_scores, ae_predictions
       - combined_scores, combined_predictions
-      - metrics (if 'spo2_is_anomaly' column exists in df)
+      - metrics (if 'spo2_is_anomaly' column exists in df), computed on
+        the held-out test split only
     """
     save_dir = save_dir or config["paths"]["models_saved"]
     Path(save_dir).mkdir(parents=True, exist_ok=True)
 
-    # Select SpO2-related features if specified, else use all numeric features
     if spo2_feature_cols:
         feat_cols = [c for c in spo2_feature_cols if c in df.columns]
     else:
@@ -322,29 +338,68 @@ def run_anomaly_detection(
                 "severity", "ahi", "saved_at", "spo2_is_anomaly"]
         feat_cols = [c for c in df.select_dtypes(include=[np.number]).columns if c not in meta]
 
-    X = df[feat_cols].fillna(0).values.astype(np.float32)
-    logger.info(f"Anomaly detection on {X.shape[0]} epochs × {X.shape[1]} features")
+    has_labels = "spo2_is_anomaly" in df.columns
 
-    # 1. Isolation Forest
+    # Held-out split, grouped by subject where possible so we never
+    # evaluate on the same epochs (or subjects) the model trained on.
+    if "subject_id" in df.columns:
+        from sklearn.model_selection import GroupShuffleSplit
+        gss = GroupShuffleSplit(n_splits=1, test_size=test_size, random_state=random_state)
+        train_idx, test_idx = next(gss.split(df, groups=df["subject_id"].values))
+    else:
+        from sklearn.model_selection import train_test_split as tts
+        train_idx, test_idx = tts(np.arange(len(df)), test_size=test_size, random_state=random_state)
+
+    train_df = df.iloc[train_idx].reset_index(drop=True)
+    test_df = df.iloc[test_idx].reset_index(drop=True)
+
+    X_train_full = train_df[feat_cols].fillna(0).values.astype(np.float32)
+    X_test = test_df[feat_cols].fillna(0).values.astype(np.float32)
+
+    logger.info(f"Anomaly detection — train: {X_train_full.shape[0]} epochs, "
+                f"test: {X_test.shape[0]} epochs, {X_train_full.shape[1]} features")
+
+    # Calibrate contamination / threshold to the OBSERVED anomaly rate in
+    # training data, instead of blindly assuming 5-10%.
+    if has_labels:
+        train_anomaly_rate = float(train_df["spo2_is_anomaly"].fillna(0).mean())
+        contamination = float(np.clip(train_anomaly_rate, 0.01, 0.5))
+        ae_percentile = float(np.clip(100 * (1 - train_anomaly_rate), 50, 99))
+        logger.info(f"Calibrated contamination={contamination:.3f}, "
+                    f"AE threshold percentile={ae_percentile:.1f} "
+                    f"(observed train anomaly rate={train_anomaly_rate:.3f})")
+    else:
+        contamination = config["anomaly_detection"]["contamination"]
+        ae_percentile = config["anomaly_detection"]["anomaly_threshold_percentile"]
+
+    # 1. Isolation Forest — fit on train, score/predict on held-out test
     logger.info("\n--- Isolation Forest ---")
-    ifd = IsolationForestDetector()
-    ifd.fit(X)
-    if_scores = ifd.anomaly_scores(X)
-    if_preds = ifd.predict(X)
+    ifd = IsolationForestDetector(contamination=contamination)
+    ifd.fit(X_train_full)
+    if_scores = ifd.anomaly_scores(X_test)
+    if_preds = ifd.predict(X_test)
     ifd.save(str(Path(save_dir) / "isolation_forest.pkl"))
 
-    # 2. Autoencoder
+    # 2. Autoencoder — train ONLY on epochs flagged normal in the training split
     logger.info("\n--- SpO2 Autoencoder ---")
-    ae = SpO2Autoencoder(input_dim=X.shape[1], save_dir=save_dir)
-    ae.fit(X, epochs=config["anomaly_detection"]["autoencoder_epochs"])
-    ae.set_threshold(X)
-    ae_scores = ae.anomaly_scores(X)
-    ae_preds = ae.predict(X)
+    if has_labels:
+        normal_mask = train_df["spo2_is_anomaly"].fillna(0).values == 0
+        X_train_normal = X_train_full[normal_mask]
+        logger.info(f"Training autoencoder on {X_train_normal.shape[0]} normal epochs "
+                    f"(excluded {(~normal_mask).sum()} flagged anomalies from AE training)")
+    else:
+        X_train_normal = X_train_full
+
+    ae = SpO2Autoencoder(input_dim=X_train_full.shape[1], save_dir=save_dir)
+    ae.fit(X_train_normal, epochs=config["anomaly_detection"]["autoencoder_epochs"])
+    ae.set_threshold(X_train_normal, percentile=ae_percentile)
+    ae_scores = ae.anomaly_scores(X_test)
+    ae_preds = ae.predict(X_test)
     ae.save(str(Path(save_dir) / "autoencoder.pt"))
 
-    # 3. Combined score (average)
+    # 3. Combined score (normalized average), threshold also calibrated
     combined_scores = (if_scores / (if_scores.max() + 1e-8) + ae_scores / (ae_scores.max() + 1e-8)) / 2
-    combined_thresh = percentile_threshold(combined_scores)
+    combined_thresh = percentile_threshold(combined_scores, percentile=ae_percentile)
     combined_preds = (combined_scores > combined_thresh).astype(int)
 
     results = {
@@ -354,15 +409,15 @@ def run_anomaly_detection(
         "ae_predictions": ae_preds,
         "combined_scores": combined_scores,
         "combined_predictions": combined_preds,
-        "n_epochs": len(X),
+        "n_epochs": len(X_test),
         "n_anomalies_if": int(if_preds.sum()),
         "n_anomalies_ae": int(ae_preds.sum()),
         "n_anomalies_combined": int(combined_preds.sum()),
     }
 
-    # Evaluate if ground truth available
-    if "spo2_is_anomaly" in df.columns:
-        y_true = df["spo2_is_anomaly"].fillna(0).values.astype(int)
+    # Evaluate on the held-out TEST split only
+    if has_labels:
+        y_true = test_df["spo2_is_anomaly"].fillna(0).values.astype(int)
         for name, preds, scores in [
             ("IsolationForest", if_preds, if_scores),
             ("Autoencoder", ae_preds, ae_scores),
