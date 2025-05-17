@@ -26,6 +26,39 @@ logger = setup_logging()
 config = load_config()
 
 
+def _channel_role(ch_name: str) -> str:
+    """
+    Classify a channel by its role using the dataset's config-declared
+    channel names first (robust across datasets), falling back to
+    substring matching only as a last resort.
+
+    The previous version matched roles by hardcoded substrings like
+    "EEG"/"Resp"/"airflow" baked in from Sleep-EDF's channel naming.
+    UCDDB names its channels differently (e.g. EEG -> 'C3A2'/'C4A1',
+    airflow -> 'Flow'), so those substring checks silently matched
+    nothing and entire feature groups (HRV-proxy, cross-channel) were
+    produced as their fallback defaults for every epoch instead of
+    being computed from the real signal.
+    """
+    name_l = ch_name.lower()
+    sig_cfg = config.get("signals", {})
+
+    spo2_ch = str(sig_cfg.get("spo2_channel", "")).lower()
+    airflow_ch = str(sig_cfg.get("airflow_channel", "")).lower()
+    emg_ch = str(sig_cfg.get("emg_channel", "")).lower()
+    eeg_chs = [str(c).lower() for c in sig_cfg.get("eeg_channels", [])]
+
+    if name_l == spo2_ch or any(k in name_l for k in ["spo2", "sao2", "oxygen"]):
+        return "spo2"
+    if name_l == airflow_ch or any(k in name_l for k in ["resp", "airflow", "flow"]):
+        return "resp"
+    if name_l == emg_ch or "emg" in name_l:
+        return "emg"
+    if name_l in eeg_chs or "eeg" in name_l:
+        return "eeg"
+    return "other"
+
+
 # ── Statistical Features ──────────────────────────────────────────────────────
 
 def extract_statistical(epoch: np.ndarray, prefix: str = "") -> Dict[str, float]:
@@ -77,13 +110,13 @@ def extract_frequency(epoch: np.ndarray, sfreq: float, prefix: str = "") -> Dict
         freqs = np.linspace(0, sfreq / 2, 128)
         psd = np.zeros_like(freqs)
 
-    total_power = np.trapz(psd, freqs) + 1e-10
+    total_power = np.trapezoid(psd, freqs) + 1e-10
     features = {}
 
     # Band powers
     for band_name, (flo, fhi) in bands.items():
         mask = (freqs >= flo) & (freqs <= fhi)
-        bp = np.trapz(psd[mask], freqs[mask]) if mask.any() else 0.0
+        bp = np.trapezoid(psd[mask], freqs[mask]) if mask.any() else 0.0
         features[f"{p}bp_{band_name}"] = float(bp / total_power)
 
     # Spectral entropy
@@ -221,8 +254,8 @@ def extract_hrv_proxy(epoch: np.ndarray, sfreq: float, prefix: str = "hrv") -> D
             freqs, psd = sp_signal.welch(rr_interp, fs=4.0, nperseg=min(len(rr_interp), 32))
             lf_mask = (freqs >= 0.04) & (freqs <= 0.15)
             hf_mask = (freqs >= 0.15) & (freqs <= 0.40)
-            lf_power = float(np.trapz(psd[lf_mask], freqs[lf_mask])) if lf_mask.any() else 0.3
-            hf_power = float(np.trapz(psd[hf_mask], freqs[hf_mask])) if hf_mask.any() else 0.3
+            lf_power = float(np.trapezoid(psd[lf_mask], freqs[lf_mask])) if lf_mask.any() else 0.3
+            hf_power = float(np.trapezoid(psd[hf_mask], freqs[hf_mask])) if hf_mask.any() else 0.3
             lf_hf = float(lf_power / (hf_power + 1e-8))
         else:
             lf_power, hf_power, lf_hf = 0.3, 0.3, 1.0
@@ -242,22 +275,20 @@ def extract_cross_channel(epoch_dict: Dict[str, np.ndarray], epoch_idx: int, sfr
     """Extract 5 cross-channel features for an epoch."""
     features = {}
 
-    def get_ep(ch_key):
+    def get_ep(role):
         for k in epoch_dict:
-            if ch_key.lower() in k.lower() and epoch_idx < len(epoch_dict[k]):
+            if _channel_role(k) == role and epoch_idx < len(epoch_dict[k]):
                 return epoch_dict[k][epoch_idx]
         return None
 
     # EMG power (muscle activity proxy)
-    emg_ep = get_ep("EMG")
+    emg_ep = get_ep("emg")
     if emg_ep is not None:
         emg_e = emg_ep[np.isfinite(emg_ep)]
         features["cross_emg_power"] = float(np.mean(emg_e ** 2)) if len(emg_e) > 0 else 0.0
 
     # Respiratory irregularity (airflow signal)
-    resp_ep = get_ep("Resp")
-    if resp_ep is None:
-        resp_ep = get_ep("airflow")
+    resp_ep = get_ep("resp")
     if resp_ep is not None:
         re = resp_ep[np.isfinite(resp_ep)]
         if len(re) > 2:
@@ -268,12 +299,12 @@ def extract_cross_channel(epoch_dict: Dict[str, np.ndarray], epoch_idx: int, sfr
             features["cross_resp_amplitude"] = 0.0
 
     # EEG delta/beta ratio (arousal index proxy)
-    eeg_ep = get_ep("EEG")
+    eeg_ep = get_ep("eeg")
     if eeg_ep is not None:
         try:
             freqs, psd = sp_signal.welch(eeg_ep, fs=sfreq, nperseg=min(len(eeg_ep), 256))
-            delta_p = np.trapz(psd[(freqs >= 0.5) & (freqs <= 4)], freqs[(freqs >= 0.5) & (freqs <= 4)])
-            beta_p = np.trapz(psd[(freqs >= 13) & (freqs <= 30)], freqs[(freqs >= 13) & (freqs <= 30)])
+            delta_p = np.trapezoid(psd[(freqs >= 0.5) & (freqs <= 4)], freqs[(freqs >= 0.5) & (freqs <= 4)])
+            beta_p = np.trapezoid(psd[(freqs >= 13) & (freqs <= 30)], freqs[(freqs >= 13) & (freqs <= 30)])
             features["cross_delta_beta_ratio"] = float(delta_p / (beta_p + 1e-10))
         except Exception:
             features["cross_delta_beta_ratio"] = 1.0
@@ -309,12 +340,12 @@ def extract_features_for_epoch(epoch_dict: Dict[str, np.ndarray], epoch_idx: int
         features.update(extract_frequency(ep, sfreq, prefix=prefix))
 
         # SpO2 specific (if this is an SpO2-like channel)
-        if any(k in ch_name.lower() for k in ["sao2", "spo2", "oxygen"]):
+        if _channel_role(ch_name) == "spo2":
             spo2_scaled = ep * 100 if np.max(ep[np.isfinite(ep)], initial=0) <= 1.0 else ep
             features.update(extract_spo2_features(spo2_scaled, prefix="spo2"))
 
-        # HRV proxy (from respiratory or EEG channel)
-        if any(k in ch_name.lower() for k in ["resp", "eeg", "airflow", "emg"]):
+        # HRV proxy (from respiratory, EEG, or EMG channel — any quasi-periodic signal)
+        if _channel_role(ch_name) in ("resp", "eeg", "emg"):
             features.update(extract_hrv_proxy(ep, sfreq, prefix=f"hrv_{prefix}"))
 
     # Cross-channel features
@@ -335,7 +366,7 @@ def extract_features_subject(preprocessed: Dict, save_dir: str = None) -> pd.Dat
     good_mask = preprocessed.get("good_mask", np.ones(n_epochs, dtype=bool))
     sleep_stages = preprocessed.get("sleep_stages", np.full(n_epochs, -1))
 
-    logger.info(f"[Subject {sid:02d}] Extracting features for {n_epochs} epochs...")
+    logger.info(f"[Subject {sid}] Extracting features for {n_epochs} epochs...")
 
     rows = []
     for i in range(n_epochs):
@@ -353,13 +384,13 @@ def extract_features_subject(preprocessed: Dict, save_dir: str = None) -> pd.Dat
     numeric_cols = df.select_dtypes(include=[np.number]).columns
     df[numeric_cols] = df[numeric_cols].fillna(df[numeric_cols].mean())
 
-    logger.info(f"[Subject {sid:02d}] Features extracted: {df.shape[1]} features × {df.shape[0]} epochs")
+    logger.info(f"[Subject {sid}] Features extracted: {df.shape[1]} features × {df.shape[0]} epochs")
 
     if save_dir:
         Path(save_dir).mkdir(parents=True, exist_ok=True)
-        out_path = Path(save_dir) / f"subject_{sid:02d}_features.parquet"
+        out_path = Path(save_dir) / f"subject_{sid}_features.parquet"
         df.to_parquet(str(out_path), index=False)
-        logger.info(f"[Subject {sid:02d}] Saved features → {out_path}")
+        logger.info(f"[Subject {sid}] Saved features → {out_path}")
 
     return df
 
