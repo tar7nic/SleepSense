@@ -82,11 +82,12 @@ def ensure_dirs(config: dict):
 
 
 def save_json(data: dict, path: str):
-    """Save dict as JSON with timestamp."""
+    """Save dict as JSON with timestamp without mutating the input dict."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    data["saved_at"] = datetime.now().isoformat()
+    payload = dict(data)
+    payload["saved_at"] = datetime.now().isoformat()
     with open(path, "w") as f:
-        json.dump(data, f, indent=2, default=str)
+        json.dump(payload, f, indent=2, default=str)
     print(f"[OK] Saved JSON -> {path}")
 
 
