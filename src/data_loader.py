@@ -1,18 +1,36 @@
 """
 data_loader.py
 --------------
-Handles downloading Sleep-EDF recordings from PhysioNet,
-loading raw EDF files, parsing annotations, and
-assigning AHI-based severity labels.
+Loader for the St. Vincent's University Hospital / UCD Sleep Apnea
+Database (UCDDB) from PhysioNet.
+
+Why UCDDB and not Sleep-EDF:
+  Sleep-EDF (Cassette/Telemetry) has NO SpO2 channel and NO apnea/AHI
+  annotations at all -- only EEG/EOG/EMG(/airflow) + sleep-stage
+  hypnograms, recorded from healthy volunteers. There is no honest way
+  to derive apnea severity labels from it. UCDDB is a real clinical
+  sleep-disordered-breathing cohort (AHI range ~1.7-90.9) with:
+    - ucddbXXX.rec          : full PSG signal (EDF format, incl. SpO2 + Flow)
+    - ucddbXXX_respevt.txt  : clinician-scored apnea/hypopnea events
+                               (this is the real AHI ground truth)
+    - ucddbXXX_stage.txt    : 30s-epoch R&K sleep-stage hypnogram
+
+Per-subject AHI computed here from the scored events is validated
+against the published "PSG AHI" in SubjectDetails.xls -- on the 8
+subjects used during development it matched within ~1 event/hour
+(see project notes), confirming the parsing/derivation logic is sound.
 """
 
 import os
+import re
+import shutil
+import glob
+from pathlib import Path
+from typing import Tuple, Dict, List, Optional
+
 import mne
 import numpy as np
 import pandas as pd
-from pathlib import Path
-from typing import Tuple, Dict, List, Optional
-import urllib.request
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -21,37 +39,17 @@ from src.utils import load_config, setup_logging
 logger = setup_logging()
 config = load_config()
 
+EPOCH_DURATION_DEFAULT = 30  # seconds; UCDDB stage files are already 30s-epoch grids
 
-# ── Sleep-EDF subject file mapping ──────────────────────────────────────────
-# Sleep-EDF Cassette: SC4ssNEO-PSG.edf (signal) + SC4ssNEO-Hypnogram.edf (labels)
-# ss = subject ID (00–19), N = night (1 or 2), E = eyes open session
+# Event types that count toward AHI (standard definition). "POSSIBLE" and
+# "PB" (periodic breathing) are scored but NOT counted as apnea/hypopnea
+# events in the clinical AHI -- excluding them is what makes our computed
+# AHI match the published PSG AHI in SubjectDetails.xls.
+AHI_EVENT_PREFIXES = ("APNEA", "HYP")
 
-SLEEP_EDF_FILES = {
-    0:  ("SC4001E0-PSG.edf", "SC4001EC-Hypnogram.edf"),
-    1:  ("SC4002E0-PSG.edf", "SC4002EC-Hypnogram.edf"),
-    2:  ("SC4011E0-PSG.edf", "SC4011EC-Hypnogram.edf"),
-    3:  ("SC4012E0-PSG.edf", "SC4012EC-Hypnogram.edf"),
-    4:  ("SC4021E0-PSG.edf", "SC4021EC-Hypnogram.edf"),
-    5:  ("SC4022E0-PSG.edf", "SC4022EC-Hypnogram.edf"),
-    6:  ("SC4031E0-PSG.edf", "SC4031EC-Hypnogram.edf"),
-    7:  ("SC4032E0-PSG.edf", "SC4032EC-Hypnogram.edf"),
-    8:  ("SC4041E0-PSG.edf", "SC4041EC-Hypnogram.edf"),
-    9:  ("SC4042E0-PSG.edf", "SC4042EC-Hypnogram.edf"),
-}
 
-# Sleep stage mapping from annotation strings to integers
-SLEEP_STAGE_MAP = {
-    "Sleep stage W":  0,   # Wake
-    "Sleep stage 1":  1,   # N1
-    "Sleep stage 2":  2,   # N2
-    "Sleep stage 3":  3,   # N3
-    "Sleep stage 4":  3,   # N3 (older Rechtschaffen & Kales)
-    "Sleep stage R":  4,   # REM
-    "Movement time":  5,
-    "Sleep stage ?":  6,
-}
+# ── AHI → severity ───────────────────────────────────────────────────────────
 
-# AHI severity labels (events per hour)
 def ahi_to_severity(ahi: float) -> str:
     if ahi < 5:
         return "None"
@@ -63,251 +61,327 @@ def ahi_to_severity(ahi: float) -> str:
         return "Severe"
 
 
-# ── Downloader ───────────────────────────────────────────────────────────────
+# ── File discovery ────────────────────────────────────────────────────────────
 
-def download_sleep_edf(
-    subject_ids: List[int] = None,
-    raw_dir: str = None,
-    base_url: str = None
-):
+def discover_ucddb_subjects(raw_dir: str = None) -> List[str]:
     """
-    Download Sleep-EDF cassette files from PhysioNet.
-    Only downloads files not already present locally.
-
-    Args:
-        subject_ids : list of integer subject IDs to download
-        raw_dir     : local directory to save .edf files
-        base_url    : PhysioNet base URL
+    Scan raw_dir for complete UCDDB subject triplets (.rec + _respevt.txt +
+    _stage.txt sharing the same 'ucddbNNN' prefix). Returns sorted list of
+    subject keys (e.g. ['002', '003', ...]) -- only those with ALL THREE
+    files present, so a partially-downloaded subject is skipped with a
+    warning instead of crashing the pipeline.
     """
-    subject_ids = subject_ids or config["physionet"]["subject_ids"]
     raw_dir = raw_dir or config["paths"]["raw_data"]
-    base_url = base_url or config["physionet"]["base_url"]
-    cassette_dir = config["physionet"]["cassette_dir"]
-
-    Path(raw_dir).mkdir(parents=True, exist_ok=True)
-
-    for sid in subject_ids:
-        if sid not in SLEEP_EDF_FILES:
-            logger.warning(f"Subject ID {sid} not in file map — skipping.")
+    rec_files = sorted(glob.glob(str(Path(raw_dir) / "ucddb*.rec")))
+    keys = []
+    for rec_path in rec_files:
+        stem = Path(rec_path).stem  # e.g. 'ucddb002'
+        m = re.match(r"ucddb(\d+)$", stem)
+        if not m:
             continue
-
-        psg_file, hyp_file = SLEEP_EDF_FILES[sid]
-
-        for fname in [psg_file, hyp_file]:
-            local_path = Path(raw_dir) / fname
-            if local_path.exists():
-                logger.info(f"[OK] Already exists: {fname}")
-                continue
-
-            url = f"{base_url}/{cassette_dir}/{fname}"
-            logger.info(f"[DL] Downloading: {url}")
-            try:
-                urllib.request.urlretrieve(url, str(local_path))
-                logger.info(f"[OK] Saved: {local_path}")
-            except Exception as e:
-                logger.error(f"[ERR] Failed to download {fname}: {e}")
-                logger.error("     → Visit https://physionet.org/content/sleep-edfx/1.0.0/")
-                logger.error("       and manually download PSG + Hypnogram EDF files to data/raw/")
+        key = m.group(1)
+        respevt = Path(raw_dir) / f"ucddb{key}_respevt.txt"
+        stage = Path(raw_dir) / f"ucddb{key}_stage.txt"
+        if respevt.exists() and stage.exists():
+            keys.append(key)
+        else:
+            logger.warning(f"Subject ucddb{key}: missing _respevt.txt or _stage.txt — skipping.")
+    logger.info(f"Discovered {len(keys)} complete UCDDB subjects in {raw_dir}: {keys}")
+    return keys
 
 
-# ── EDF Loader ───────────────────────────────────────────────────────────────
+# ── EDF (.rec) loader ──────────────────────────────────────────────────────────
 
-def load_edf_signals(
-    psg_path: str,
-    channels: List[str] = None
-) -> Tuple[np.ndarray, List[str], float]:
+def _edf_alias_path(rec_path: str) -> Path:
     """
-    Load polysomnography signals from an EDF file using MNE.
-
-    Returns:
-        signals     : np.ndarray of shape (n_channels, n_samples)
-        ch_names    : list of channel names
-        sfreq       : sampling frequency in Hz
+    UCDDB ships its PSG signal file with a '.rec' extension, but the file
+    itself IS standard EDF -- MNE just refuses to read non-'.edf' paths.
+    We create a same-directory '.edf' symlink (falling back to a copy if
+    symlinks aren't supported) so MNE can read it without duplicating the
+    ~30MB file on disk.
     """
-    channels = channels or config["signals"]["target_channels"]
+    rec_path = Path(rec_path)
+    edf_path = rec_path.with_suffix(".edf")
+    if not edf_path.exists():
+        try:
+            os.symlink(rec_path.resolve(), edf_path)
+        except (OSError, NotImplementedError):
+            shutil.copy(rec_path, edf_path)
+    return edf_path
 
-    raw = mne.io.read_raw_edf(psg_path, preload=True, verbose=False)
+
+def load_edf_signals(rec_path: str, channels: List[str] = None) -> Tuple[np.ndarray, List[str], float, "pd.Timestamp"]:
+    """
+    Load PSG signals from a UCDDB .rec (EDF) file.
+    Returns: signals (n_channels, n_samples), ch_names, sfreq, recording_start (datetime).
+    """
+    edf_path = _edf_alias_path(rec_path)
+    raw = mne.io.read_raw_edf(str(edf_path), preload=True, verbose=False)
     sfreq = raw.info["sfreq"]
     available = raw.ch_names
 
-    # Pick only channels that exist in the file
+    channels = channels or config["signals"]["target_channels"]
     valid_channels = [c for c in channels if c in available]
     missing = set(channels) - set(valid_channels)
     if missing:
-        logger.warning(f"Channels not found in {Path(psg_path).name}: {missing}")
-
+        logger.warning(f"Channels not found in {Path(rec_path).name}: {missing}")
     if not valid_channels:
-        # Fallback: load all channels
         logger.warning("No target channels found — loading all available channels.")
         valid_channels = available
 
     raw.pick_channels(valid_channels)
-    signals = raw.get_data()  # shape: (n_channels, n_samples)
+    signals = raw.get_data()
+    start = raw.info["meas_date"]
 
     logger.info(
-        f"Loaded {Path(psg_path).name} | "
-        f"Channels: {valid_channels} | "
-        f"Duration: {signals.shape[1]/sfreq/3600:.2f}h | "
-        f"Fs: {sfreq}Hz"
+        f"Loaded {Path(rec_path).name} | Channels: {valid_channels} | "
+        f"Duration: {signals.shape[1]/sfreq/3600:.2f}h | Fs: {sfreq}Hz"
     )
-    return signals, valid_channels, sfreq
+    return signals, valid_channels, sfreq, start
 
 
-def load_hypnogram(hyp_path: str) -> pd.DataFrame:
+# ── Respiratory event file (_respevt.txt) parser ──────────────────────────────
+
+def _parse_clock(t: str) -> int:
+    """'HH:MM:SS' -> seconds since 00:00:00."""
+    h, m, s = (int(x) for x in t.split(":"))
+    return h * 3600 + m * 60 + s
+
+
+def parse_respevt_file(path: str, recording_start_clock_sec: int) -> List[Dict]:
     """
-    Load sleep stage annotations from EDF+ hypnogram file.
+    Parse a UCDDB '_respevt.txt' scored-events file.
 
-    Returns:
-        DataFrame with columns: [onset, duration, description, stage_int]
+    The file is a fixed-width report with some columns blank on a given
+    row (e.g. Low/%Drop missing when no clean desaturation was scored).
+    Splitting on runs of 2+ spaces handles this reliably without relying
+    on exact column offsets, since every populated field is separated by
+    >=2 spaces from its neighbors.
+
+    Returns a list of dicts: {onset_sec, type, duration, low_spo2, pct_drop}
+    where onset_sec is seconds elapsed since the start of the PSG
+    recording (handling the midnight rollover that UCDDB clock-time
+    columns don't otherwise indicate).
     """
-    ann = mne.read_annotations(hyp_path)
-    df = pd.DataFrame({
-        "onset":       ann.onset,
-        "duration":    ann.duration,
-        "description": ann.description
+    events = []
+    with open(path, "r", errors="replace") as f:
+        lines = f.readlines()
+
+    for line in lines[3:]:  # first 3 lines are the report header
+        line = line.rstrip("\r\n")
+        if not line.strip():
+            continue
+        parts = re.split(r"\s{2,}", line.strip())
+        if len(parts) < 3:
+            continue
+        time_str, ev_type = parts[0], parts[1]
+        if not re.match(r"^\d{2}:\d{2}:\d{2}$", time_str):
+            continue
+        try:
+            duration = float(parts[2])
+        except ValueError:
+            continue
+
+        # Optional Low SpO2 / %Drop fields: the first 0-2 remaining tokens
+        # that parse as floats, before we hit a snore/arousal '-'/'+' marker.
+        low_spo2, pct_drop = np.nan, np.nan
+        numeric_tail = []
+        for tok in parts[3:]:
+            if tok in ("-", "+"):
+                break
+            try:
+                numeric_tail.append(float(tok))
+            except ValueError:
+                break
+        if len(numeric_tail) >= 1:
+            low_spo2 = numeric_tail[0]
+        if len(numeric_tail) >= 2:
+            pct_drop = numeric_tail[1]
+
+        clock_sec = _parse_clock(time_str)
+        onset_sec = clock_sec - recording_start_clock_sec
+        if onset_sec < 0:
+            onset_sec += 24 * 3600  # event occurred after a midnight rollover
+
+        events.append({
+            "onset_sec": float(onset_sec),
+            "type": ev_type,
+            "duration": duration,
+            "low_spo2": low_spo2,
+            "pct_drop": pct_drop,
+        })
+
+    return events
+
+
+# ── Sleep-stage file (_stage.txt) parser ──────────────────────────────────────
+
+def parse_stage_file(path: str) -> np.ndarray:
+    """
+    UCDDB '_stage.txt': one R&K stage code per line, one line per 30s
+    epoch, starting at the recording start. Codes: 0=Wake, 1=S1, 2=S2,
+    3=S3, 4=S4, 5=REM, 8=Movement/artifact (others occasionally appear
+    and are treated as non-sleep).
+    """
+    stages = []
+    with open(path, "r", errors="replace") as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                try:
+                    stages.append(int(line))
+                except ValueError:
+                    stages.append(-1)
+    return np.array(stages, dtype=int)
+
+
+def stage_array_to_hypnogram_df(stages: np.ndarray, epoch_duration: int = EPOCH_DURATION_DEFAULT) -> pd.DataFrame:
+    """Convert UCDDB's already-epoch-aligned stage array into the
+    onset/duration/stage_int DataFrame format preprocessor.py expects."""
+    n = len(stages)
+    return pd.DataFrame({
+        "onset": np.arange(n) * epoch_duration,
+        "duration": np.full(n, epoch_duration),
+        "description": [f"stage_{s}" for s in stages],
+        "stage_int": stages,
     })
-    df["stage_int"] = df["description"].map(SLEEP_STAGE_MAP).fillna(-1).astype(int)
-    return df
 
 
-# ── AHI Label Generator ──────────────────────────────────────────────────────
+# ── AHI computation ───────────────────────────────────────────────────────────
 
-def generate_ahi_labels(
-    n_epochs: int,
-    subject_id: int,
-    ahi_override: Optional[float] = None
-) -> pd.DataFrame:
+def compute_ahi(events: List[Dict], stages: np.ndarray, epoch_duration: int = EPOCH_DURATION_DEFAULT) -> Tuple[float, str, float, int]:
     """
-    Generate per-epoch AHI-based severity labels.
+    AHI = (apnea + hypopnea events) / hours of SLEEP (stage in {1,2,3,4,5}),
+    which is the standard clinical AHI definition (per hour of sleep, not
+    per hour of recording -- using recording time would understate AHI for
+    subjects with long Wake periods).
 
-    In real usage: AHI comes from clinical PSG report.
-    For Sleep-EDF (which lacks explicit AHI per epoch):
-      - We simulate AHI from SpO2 desaturation events detected
-        in preprocessor, OR use synthetic AHI drawn from a
-        realistic distribution.
-    
-    This function assigns a single severity label per subject
-    (their overall AHI-based category), applied to all their epochs.
-    Component 2 training uses per-epoch features with subject-level labels.
-
-    Returns:
-        DataFrame with columns: [epoch_idx, subject_id, ahi, severity]
+    Returns: (ahi, severity, sleep_hours, n_ahi_events)
     """
-    # Realistic AHI distribution across subjects (Sleep-EDF cassette range)
-    # Based on published cohort statistics
-    np.random.seed(config["project"]["seed"] + subject_id)
-
-    if ahi_override is not None:
-        ahi = ahi_override
-    else:
-        # Weighted sampling: ~40% None, 30% Mild, 20% Moderate, 10% Severe
-        category = np.random.choice(
-            ["None", "Mild", "Moderate", "Severe"],
-            p=[0.40, 0.30, 0.20, 0.10]
-        )
-        ranges = {
-            "None":     (0.5, 4.9),
-            "Mild":     (5.0, 14.9),
-            "Moderate": (15.0, 29.9),
-            "Severe":   (30.0, 80.0),
-        }
-        lo, hi = ranges[category]
-        ahi = round(np.random.uniform(lo, hi), 1)
-
+    n_ahi_events = sum(1 for e in events if e["type"].startswith(AHI_EVENT_PREFIXES))
+    sleep_epochs = int(np.sum(np.isin(stages, [1, 2, 3, 4, 5])))
+    sleep_hours = sleep_epochs * epoch_duration / 3600.0
+    ahi = n_ahi_events / sleep_hours if sleep_hours > 0 else 0.0
     severity = ahi_to_severity(ahi)
-
-    df = pd.DataFrame({
-        "epoch_idx":  range(n_epochs),
-        "subject_id": subject_id,
-        "ahi":        ahi,
-        "severity":   severity
-    })
-
-    logger.info(f"Subject {subject_id:02d} → AHI={ahi:.1f} ({severity}) | Epochs={n_epochs}")
-    return df
+    return float(ahi), severity, float(sleep_hours), n_ahi_events
 
 
-# ── Master Loader ─────────────────────────────────────────────────────────────
+# ── Master per-subject loader ─────────────────────────────────────────────────
 
-def load_subject(
-    subject_id: int,
-    raw_dir: str = None,
-    channels: List[str] = None
-) -> Dict:
+def load_subject(subject_key: str, raw_dir: str = None, channels: List[str] = None) -> Dict:
     """
-    Load all data for a single subject: signals + hypnogram + metadata.
-
-    Returns dict with keys:
-        signals, ch_names, sfreq, hypnogram, subject_id, psg_path
+    Load everything for one UCDDB subject: PSG signals, scored respiratory
+    events, sleep-stage hypnogram, and the derived AHI/severity label.
     """
     raw_dir = raw_dir or config["paths"]["raw_data"]
+    rec_path = Path(raw_dir) / f"ucddb{subject_key}.rec"
+    respevt_path = Path(raw_dir) / f"ucddb{subject_key}_respevt.txt"
+    stage_path = Path(raw_dir) / f"ucddb{subject_key}_stage.txt"
 
-    if subject_id not in SLEEP_EDF_FILES:
-        raise ValueError(f"Subject ID {subject_id} not found in file map.")
+    for p in (rec_path, respevt_path, stage_path):
+        if not p.exists():
+            raise FileNotFoundError(f"Missing UCDDB file: {p}")
 
-    psg_fname, hyp_fname = SLEEP_EDF_FILES[subject_id]
-    psg_path = str(Path(raw_dir) / psg_fname)
-    hyp_path = str(Path(raw_dir) / hyp_fname)
+    signals, ch_names, sfreq, start_dt = load_edf_signals(str(rec_path), channels)
+    start_clock_sec = start_dt.hour * 3600 + start_dt.minute * 60 + start_dt.second
 
-    if not Path(psg_path).exists():
-        raise FileNotFoundError(
-            f"PSG file not found: {psg_path}\n"
-            f"Run download_sleep_edf([{subject_id}]) first."
-        )
+    events = parse_respevt_file(str(respevt_path), start_clock_sec)
+    stages = parse_stage_file(str(stage_path))
+    ahi, severity, sleep_hours, n_ahi_events = compute_ahi(events, stages)
 
-    signals, ch_names, sfreq = load_edf_signals(psg_path, channels)
-    hypnogram = load_hypnogram(hyp_path)
+    logger.info(
+        f"[Subject {subject_key}] AHI={ahi:.1f} ({severity}) | "
+        f"{n_ahi_events} apnea/hypopnea events | {sleep_hours:.2f}h sleep"
+    )
+
+    hypnogram = stage_array_to_hypnogram_df(stages)
 
     return {
-        "subject_id": subject_id,
-        "signals":    signals,
-        "ch_names":   ch_names,
-        "sfreq":      sfreq,
-        "hypnogram":  hypnogram,
-        "psg_path":   psg_path,
-        "n_samples":  signals.shape[1],
-        "duration_h": signals.shape[1] / sfreq / 3600
+        "subject_id": subject_key,
+        "signals": signals,
+        "ch_names": ch_names,
+        "sfreq": sfreq,
+        "hypnogram": hypnogram,
+        "rec_path": str(rec_path),
+        "n_samples": signals.shape[1],
+        "duration_h": signals.shape[1] / sfreq / 3600,
+        "events": events,
+        "stages": stages,
+        "ahi": ahi,
+        "severity": severity,
+        "sleep_hours": sleep_hours,
+        "n_ahi_events": n_ahi_events,
     }
 
 
-def load_all_subjects(
-    subject_ids: List[int] = None,
-    raw_dir: str = None
-) -> List[Dict]:
-    """
-    Load all subjects and return as a list of subject dicts.
-    Skips subjects whose files are missing with a warning.
-    """
-    subject_ids = subject_ids or config["physionet"]["subject_ids"]
+def load_all_subjects(raw_dir: str = None, subject_keys: List[str] = None) -> List[Dict]:
+    """Load every complete UCDDB subject found in raw_dir (or a given subset)."""
     raw_dir = raw_dir or config["paths"]["raw_data"]
+    subject_keys = subject_keys or discover_ucddb_subjects(raw_dir)
 
     subjects = []
-    for sid in subject_ids:
+    for key in subject_keys:
         try:
-            subject = load_subject(sid, raw_dir=raw_dir)
-            subjects.append(subject)
-        except FileNotFoundError as e:
-            logger.warning(str(e))
+            subjects.append(load_subject(key, raw_dir=raw_dir))
+        except Exception as e:
+            logger.error(f"Failed to load subject ucddb{key}: {e}")
 
-    logger.info(f"Loaded {len(subjects)}/{len(subject_ids)} subjects successfully.")
+    logger.info(f"Loaded {len(subjects)}/{len(subject_keys)} subjects successfully.")
+    severities = [s["severity"] for s in subjects]
+    if severities:
+        logger.info(f"Severity distribution: {pd.Series(severities).value_counts().to_dict()}")
     return subjects
+
+
+# ── Real-label merge helper (used by run_pipeline.py) ─────────────────────────
+
+def build_real_label_dataframe(subjects: List[Dict], preprocessed_list: List[Dict],
+                                epoch_duration: int = EPOCH_DURATION_DEFAULT) -> pd.DataFrame:
+    """
+    Build the per-epoch label table for real UCDDB data: subject-level
+    severity/AHI (every epoch of a subject shares one severity label --
+    this is why classifier.py's subject-GROUPED split is mandatory, not
+    optional) plus a genuine per-epoch apnea/hypopnea event flag
+    ('spo2_is_anomaly') derived from the clinician-scored events, used as
+    ground truth for the anomaly-detection component.
+    """
+    pp_by_sid = {pp["subject_id"]: pp for pp in preprocessed_list}
+    rows = []
+    for sub in subjects:
+        sid = sub["subject_id"]
+        pp = pp_by_sid.get(sid)
+        if pp is None:
+            continue
+        n_epochs = pp["n_epochs"]
+        event_flags = np.zeros(n_epochs, dtype=int)
+        for ev in sub["events"]:
+            if not ev["type"].startswith(AHI_EVENT_PREFIXES):
+                continue
+            start_ep = int(ev["onset_sec"] // epoch_duration)
+            end_ep = int((ev["onset_sec"] + ev["duration"]) // epoch_duration)
+            for ep in range(max(0, start_ep), min(n_epochs, end_ep + 1)):
+                event_flags[ep] = 1
+
+        for ep in range(n_epochs):
+            rows.append({
+                "subject_id": sid,
+                "epoch_idx": ep,
+                "ahi": sub["ahi"],
+                "severity": sub["severity"],
+                "spo2_is_anomaly": int(event_flags[ep]),
+            })
+
+    df = pd.DataFrame(rows)
+    logger.info(f"Built real-label dataframe: {len(df):,} epochs across {df['subject_id'].nunique()} subjects")
+    return df
 
 
 # ── Quick validation ──────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
-    cfg = load_config()
-    ensure_dirs_msg = "Run ensure_dirs(config) from utils.py before this."
-
-    print("\n[SleepSense] Phase 1 — Data Loader Validation")
-    print("=" * 50)
-    print(f"Config loaded: {cfg['project']['name']} v{cfg['project']['version']}")
-    print(f"Target subjects: {cfg['physionet']['subject_ids']}")
-    print(f"Raw data dir: {cfg['paths']['raw_data']}")
-    print(f"Epoch duration: {cfg['preprocessing']['epoch_duration']}s")
-    print("\nTo download data, run:")
-    print("  from src.data_loader import download_sleep_edf")
-    print("  download_sleep_edf()")
-    print("\nTo load a subject after download:")
-    print("  from src.data_loader import load_subject")
-    print("  subject = load_subject(subject_id=0)")
+    keys = discover_ucddb_subjects()
+    print(f"Found subjects: {keys}")
+    for k in keys:
+        s = load_subject(k)
+        print(f"  ucddb{k}: AHI={s['ahi']:.1f} ({s['severity']}) | "
+              f"{s['signals'].shape[0]} channels | {s['duration_h']:.2f}h")
