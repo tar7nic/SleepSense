@@ -66,33 +66,53 @@ def interpolate_signal(data: np.ndarray, method: str = "linear") -> np.ndarray:
     return out
 
 
-def detect_artifacts_zscore(epoch: np.ndarray, threshold: float = None) -> Tuple[bool, float]:
-    """Detect artifacts using z-score amplitude thresholding. Returns (is_artifact, max_z)."""
-    threshold = threshold or config["preprocessing"]["artifact_threshold"]
-    if np.all(np.isnan(epoch)):
-        return True, np.inf
-    epoch_clean = epoch[~np.isnan(epoch)]
-    if len(epoch_clean) < 10:
-        return True, np.inf
-    z_scores = np.abs((epoch_clean - np.mean(epoch_clean)) / (np.std(epoch_clean) + 1e-8))
-    max_z = float(np.max(z_scores))
-    flat = np.std(epoch_clean) < 1e-10
-    return (max_z > threshold or flat), max_z
-
-
 def detect_artifacts_batch(epochs: np.ndarray, threshold: float = None) -> Tuple[np.ndarray, np.ndarray]:
-    """Detect artifacts for all epochs (n_epochs, n_samples). Returns (artifact_mask, max_z_scores)."""
+    """
+    Detect artifacts across all epochs (n_epochs, samples_per_epoch).
+
+    The previous implementation flagged an epoch as an artifact if ANY
+    single sample inside it exceeded a per-epoch self-referential z-score
+    (computed from that same epoch's own mean/std) of 3.5. That's not a
+    meaningful artifact test on real biosignals: EEG/EOG/EMG routinely
+    contain brief, perfectly normal high-amplitude transients (K-complexes,
+    eye movements, muscle twitches) that exceed 3.5 SD of their *own*
+    30-second window — on real UCDDB recordings this flagged ~98% of
+    epochs as "artifacts", which is obviously wrong.
+
+    Standard practice instead compares each epoch's overall amplitude to
+    the distribution of amplitudes across ALL epochs of that channel/night
+    (robust z-score via median + MAD), flagging epochs that are extreme
+    *relative to the rest of the recording* — which is what an artifact
+    actually is. We use peak-to-peak amplitude as the per-epoch summary
+    statistic, plus a flatline check for dead/disconnected channels.
+
+    Returns (artifact_mask, robust_z_scores).
+    """
     threshold = threshold or config["preprocessing"]["artifact_threshold"]
     n_epochs = epochs.shape[0]
-    artifact_mask = np.zeros(n_epochs, dtype=bool)
-    max_z_scores = np.zeros(n_epochs)
-    for i in range(n_epochs):
-        art, mz = detect_artifacts_zscore(epochs[i], threshold)
-        artifact_mask[i] = art
-        max_z_scores[i] = mz
+
+    p2p = np.array([
+        np.ptp(e[np.isfinite(e)]) if np.any(np.isfinite(e)) else np.inf
+        for e in epochs
+    ])
+    finite_p2p = p2p[np.isfinite(p2p)]
+
+    if len(finite_p2p) < 2:
+        artifact_mask = np.ones(n_epochs, dtype=bool)
+        return artifact_mask, np.full(n_epochs, np.inf)
+
+    median = np.median(finite_p2p)
+    mad = np.median(np.abs(finite_p2p - median)) + 1e-8
+    # 1.4826x scales MAD to be comparable to a standard deviation under
+    # normality, so `threshold` keeps the same rough meaning as before.
+    robust_z = np.abs(p2p - median) / (1.4826 * mad)
+
+    flat = np.array([np.std(e[np.isfinite(e)]) < 1e-10 if np.any(np.isfinite(e)) else True for e in epochs])
+    artifact_mask = (robust_z > threshold) | flat | ~np.isfinite(p2p)
+
     n_art = artifact_mask.sum()
     logger.info(f"Artifacts: {n_art}/{n_epochs} epochs ({100*n_art/n_epochs:.1f}%)")
-    return artifact_mask, max_z_scores
+    return artifact_mask, robust_z
 
 
 def segment_signal(signal: np.ndarray, sfreq: float, epoch_duration: float = None, overlap: float = None) -> np.ndarray:
@@ -129,10 +149,62 @@ def epoch_quality_check(epoch: np.ndarray, min_valid_fraction: float = None) -> 
     return frac >= min_valid_fraction, float(frac)
 
 
+def classify_channel(ch_name: str, cfg: dict = None) -> str:
+    """
+    Classify a channel as 'spo2', 'resp', or 'neuro' (EEG/EOG/EMG/etc.)
+    using the config's named channels first, falling back to substring
+    matching for robustness across datasets.
+    """
+    cfg = cfg or config
+    name_l = ch_name.lower()
+    spo2_ch = str(cfg["signals"].get("spo2_channel", "")).lower()
+    airflow_ch = str(cfg["signals"].get("airflow_channel", "")).lower()
+
+    if (spo2_ch and spo2_ch == name_l) or any(k in name_l for k in ["spo2", "sao2", "oxygen"]):
+        return "spo2"
+    if (airflow_ch and airflow_ch == name_l) or any(k in name_l for k in ["resp", "airflow", "flow"]):
+        return "resp"
+    return "neuro"
+
+
+def filter_signals_by_channel_type(signals: np.ndarray, ch_names: List[str], sfreq: float, pp_cfg: dict) -> np.ndarray:
+    """
+    Apply bandpass/notch filtering PER CHANNEL TYPE instead of uniformly.
+
+    The original implementation ran every channel through the same
+    0.5-45 Hz EEG-oriented bandpass + 50 Hz notch. That's wrong for two
+    of the three signal types we actually care about here:
+      - SpO2 is a slow saturation trace (the desaturation events we want
+        to detect/feature-ize ARE its low-frequency content) — bandpassing
+        it like EEG would distort or remove the very signal of interest.
+        We leave it unfiltered (only interpolated for gaps).
+      - Respiration/airflow has a fundamental frequency around
+        0.2-0.4 Hz (12-24 breaths/min), which sits BELOW the 0.5 Hz
+        EEG highpass cutoff — applying that filter would attenuate the
+        breathing waveform itself. We use a respiration-appropriate
+        passband instead.
+      - EEG/EOG/EMG keep the original 0.5-45 Hz bandpass + notch.
+    """
+    out = signals.copy().astype(float)
+    for i, ch in enumerate(ch_names):
+        ch_type = classify_channel(ch)
+        try:
+            if ch_type == "spo2":
+                continue  # no filtering — preserve desaturation dynamics
+            elif ch_type == "resp":
+                out[i] = bandpass_filter(out[i], 0.05, 2.0, sfreq)
+            else:
+                out[i] = bandpass_filter(out[i], pp_cfg["bandpass_low"], pp_cfg["bandpass_high"], sfreq)
+                out[i] = notch_filter(out[i], pp_cfg["notch_freq"], sfreq)
+        except Exception as e:
+            logger.warning(f"Filtering failed for channel {ch} ({ch_type}): {e}")
+    return out
+
+
 def preprocess_subject(subject_data: Dict, save_dir: str = None) -> Dict:
     """
     Full preprocessing pipeline for one subject.
-    Steps: interpolate → bandpass → notch → segment → artifact detect → quality check.
+    Steps: interpolate → per-channel-type filter → segment → artifact detect → quality check.
     Returns preprocessed dict with epoch arrays and quality masks.
     """
     sid = subject_data["subject_id"]
@@ -142,23 +214,14 @@ def preprocess_subject(subject_data: Dict, save_dir: str = None) -> Dict:
     hypnogram = subject_data.get("hypnogram", None)
     pp_cfg = config["preprocessing"]
 
-    logger.info(f"[Subject {sid:02d}] Starting preprocessing...")
+    logger.info(f"[Subject {sid}] Starting preprocessing...")
 
     signals = interpolate_signal(signals, method=pp_cfg["interpolation_method"])
-
-    try:
-        signals = bandpass_filter(signals, pp_cfg["bandpass_low"], pp_cfg["bandpass_high"], sfreq)
-    except Exception as e:
-        logger.warning(f"[Subject {sid:02d}] Bandpass failed: {e}")
-
-    try:
-        signals = notch_filter(signals, pp_cfg["notch_freq"], sfreq)
-    except Exception as e:
-        logger.warning(f"[Subject {sid:02d}] Notch filter failed: {e}")
+    signals = filter_signals_by_channel_type(signals, ch_names, sfreq, pp_cfg)
 
     epoch_dict = segment_multichannel(signals, ch_names, sfreq)
     if not epoch_dict:
-        logger.error(f"[Subject {sid:02d}] No epochs produced.")
+        logger.error(f"[Subject {sid}] No epochs produced.")
         return {}
 
     n_epochs = next(iter(epoch_dict.values())).shape[0]
@@ -179,7 +242,7 @@ def preprocess_subject(subject_data: Dict, save_dir: str = None) -> Dict:
                 stage_per_epoch[ep_idx] = int(hypnogram.loc[mask, "stage_int"].iloc[0])
 
     n_good = good_mask.sum()
-    logger.info(f"[Subject {sid:02d}] {n_epochs} epochs | {n_good} good ({100*n_good/n_epochs:.1f}%)")
+    logger.info(f"[Subject {sid}] {n_epochs} epochs | {n_good} good ({100*n_good/n_epochs:.1f}%)")
 
     result = {
         "subject_id": sid, "epoch_dict": epoch_dict, "ch_names": ch_names,
@@ -213,7 +276,7 @@ def save_preprocessed(data: Dict, save_dir: str):
     """Save preprocessed epochs to .npz."""
     Path(save_dir).mkdir(parents=True, exist_ok=True)
     sid = data["subject_id"]
-    out_path = Path(save_dir) / f"subject_{sid:02d}_preprocessed.npz"
+    out_path = Path(save_dir) / f"subject_{sid}_preprocessed.npz"
     arrays = {f"epoch_{ch}": arr for ch, arr in data["epoch_dict"].items()}
     arrays.update({
         "artifact_mask": data["artifact_mask"], "valid_mask": data["valid_mask"],
@@ -222,13 +285,13 @@ def save_preprocessed(data: Dict, save_dir: str):
         "sfreq": np.array([data["sfreq"]]), "n_epochs": np.array([data["n_epochs"]]),
     })
     np.savez_compressed(str(out_path), **arrays)
-    logger.info(f"[Subject {sid:02d}] Saved → {out_path}")
+    logger.info(f"[Subject {sid}] Saved → {out_path}")
 
 
-def load_preprocessed(subject_id: int, save_dir: str = None) -> Dict:
+def load_preprocessed(subject_id, save_dir: str = None) -> Dict:
     """Load preprocessed data from .npz file."""
     save_dir = save_dir or config["paths"]["processed_data"]
-    path = Path(save_dir) / f"subject_{subject_id:02d}_preprocessed.npz"
+    path = Path(save_dir) / f"subject_{subject_id}_preprocessed.npz"
     if not path.exists():
         raise FileNotFoundError(f"Preprocessed file not found: {path}")
     data = np.load(str(path), allow_pickle=True)
