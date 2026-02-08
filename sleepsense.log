@@ -1,0 +1,171 @@
+2026-06-18 10:40:11 | SleepSense | INFO | SleepSense v1.0.0 � project initialized.
+2026-06-18 10:40:11 | SleepSense | INFO | Seed: 42
+2026-06-18 10:40:11 | SleepSense | INFO | Target subjects: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+2026-06-18 10:45:10 | SleepSense | INFO | [OK] Already exists: SC4001E0-PSG.edf
+2026-06-18 10:45:10 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4001EC-Hypnogram.edf
+2026-06-18 10:45:11 | SleepSense | INFO | [OK] Saved: data\raw\SC4001EC-Hypnogram.edf
+2026-06-18 10:45:11 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4002E0-PSG.edf
+2026-06-18 10:52:20 | SleepSense | INFO | [OK] Saved: data\raw\SC4002E0-PSG.edf
+2026-06-18 10:52:20 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4002EC-Hypnogram.edf
+2026-06-18 10:52:31 | SleepSense | ERROR | [ERR] Failed to download SC4002EC-Hypnogram.edf: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-06-18 10:52:31 | SleepSense | ERROR |        and manually download PSG + Hypnogram EDF files to data/raw/
+2026-06-18 10:52:31 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4011E0-PSG.edf
+2026-06-18 10:52:42 | SleepSense | ERROR | [ERR] Failed to download SC4011E0-PSG.edf: <urlopen error [Errno 11001] getaddrinfo failed>
+2026-06-18 10:52:43 | SleepSense | ERROR |        and manually download PSG + Hypnogram EDF files to data/raw/
+2026-06-18 10:52:43 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4011EC-Hypnogram.edf
+2026-06-18 10:52:58 | SleepSense | ERROR | [ERR] Failed to download SC4011EC-Hypnogram.edf: HTTP Error 404: Not Found
+2026-06-18 10:52:58 | SleepSense | ERROR |        and manually download PSG + Hypnogram EDF files to data/raw/
+2026-06-18 10:52:58 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4012E0-PSG.edf
+2026-06-18 10:53:49 | SleepSense | INFO | [OK] Already exists: SC4001E0-PSG.edf
+2026-06-18 10:53:49 | SleepSense | INFO | [OK] Already exists: SC4001EC-Hypnogram.edf
+2026-06-18 10:53:49 | SleepSense | INFO | [OK] Already exists: SC4002E0-PSG.edf
+2026-06-18 10:53:49 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4002EC-Hypnogram.edf
+2026-06-18 10:53:51 | SleepSense | INFO | [OK] Saved: data\raw\SC4002EC-Hypnogram.edf
+2026-06-18 10:53:51 | SleepSense | INFO | [DL] Downloading: https://physionet.org/files/sleep-edfx/1.0.0/sleep-cassette/SC4011E0-PSG.edf
+2026-06-18 11:19:42 | SleepSense | INFO | ============================================================
+2026-06-18 11:19:42 | SleepSense | INFO |   SleepSense � Synthetic Data Generator
+2026-06-18 11:19:42 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-06-18 11:19:42 | SleepSense | INFO | ============================================================
+2026-06-18 11:19:42 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-06-18 11:19:43 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-06-18 11:20:03 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-06-18 11:20:05 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-06-18 11:20:57 | SleepSense | INFO | ============================================================
+2026-06-18 11:20:57 | SleepSense | INFO |   SleepSense — Synthetic Data Generator
+2026-06-18 11:20:57 | SleepSense | INFO |   Subjects: 10 | Epochs/Subject: 800
+2026-06-18 11:20:57 | SleepSense | INFO | ============================================================
+2026-06-18 11:20:57 | SleepSense | INFO | 
+[Subject 00] Generating synthetic data...
+2026-06-18 11:20:58 | SleepSense | INFO | [Subject 00] AHI=21.5 | Severity=Moderate
+2026-06-18 11:21:17 | SleepSense | INFO | [Subject 00] Features: 102 cols | Saved → subject_00_features.parquet
+2026-06-18 11:21:17 | SleepSense | INFO | 
+[Subject 01] Generating synthetic data...
+2026-06-18 11:21:18 | SleepSense | INFO | [Subject 01] AHI=77.0 | Severity=Severe
+2026-06-18 11:21:26 | SleepSense | INFO | [Subject 01] Features: 102 cols | Saved → subject_01_features.parquet
+2026-06-18 11:21:26 | SleepSense | INFO | 
+[Subject 02] Generating synthetic data...
+2026-06-18 11:21:27 | SleepSense | INFO | [Subject 02] AHI=32.7 | Severity=Severe
+2026-06-18 11:21:35 | SleepSense | INFO | [Subject 02] Features: 102 cols | Saved → subject_02_features.parquet
+2026-06-18 11:21:35 | SleepSense | INFO | 
+[Subject 03] Generating synthetic data...
+2026-06-18 11:21:36 | SleepSense | INFO | [Subject 03] AHI=2.5 | Severity=None
+2026-06-18 11:21:45 | SleepSense | INFO | [Subject 03] Features: 102 cols | Saved → subject_03_features.parquet
+2026-06-18 11:21:45 | SleepSense | INFO | 
+[Subject 04] Generating synthetic data...
+2026-06-18 11:21:45 | SleepSense | INFO | [Subject 04] AHI=18.9 | Severity=Moderate
+2026-06-18 11:21:54 | SleepSense | INFO | [Subject 04] Features: 102 cols | Saved → subject_04_features.parquet
+2026-06-18 11:21:54 | SleepSense | INFO | 
+[Subject 05] Generating synthetic data...
+2026-06-18 11:21:54 | SleepSense | INFO | [Subject 05] AHI=13.2 | Severity=Mild
+2026-06-18 11:22:08 | SleepSense | INFO | [Subject 05] Features: 102 cols | Saved → subject_05_features.parquet
+2026-06-18 11:22:08 | SleepSense | INFO | 
+[Subject 06] Generating synthetic data...
+2026-06-18 11:22:09 | SleepSense | INFO | [Subject 06] AHI=2.3 | Severity=None
+2026-06-18 11:22:32 | SleepSense | INFO | [Subject 06] Features: 102 cols | Saved → subject_06_features.parquet
+2026-06-18 11:22:32 | SleepSense | INFO | 
+[Subject 07] Generating synthetic data...
+2026-06-18 11:22:33 | SleepSense | INFO | [Subject 07] AHI=5.2 | Severity=Mild
+2026-06-18 11:22:54 | SleepSense | INFO | [Subject 07] Features: 102 cols | Saved → subject_07_features.parquet
+2026-06-18 11:22:54 | SleepSense | INFO | 
+[Subject 08] Generating synthetic data...
+2026-06-18 11:22:56 | SleepSense | INFO | [Subject 08] AHI=10.7 | Severity=Mild
+2026-06-18 11:23:19 | SleepSense | INFO | [Subject 08] Features: 102 cols | Saved → subject_08_features.parquet
+2026-06-18 11:23:19 | SleepSense | INFO | 
+[Subject 09] Generating synthetic data...
+2026-06-18 11:23:21 | SleepSense | INFO | [Subject 09] AHI=3.1 | Severity=None
+2026-06-18 11:23:43 | SleepSense | INFO | [Subject 09] Features: 102 cols | Saved → subject_09_features.parquet
+2026-06-18 11:23:43 | SleepSense | INFO | 
+Combining all subjects...
+2026-06-18 11:23:44 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:23:44 | SleepSense | INFO |   Synthetic Data Generation Complete!
+2026-06-18 11:23:44 | SleepSense | INFO |   Total epochs: 8,000
+2026-06-18 11:23:44 | SleepSense | INFO |   Features per epoch: 96
+2026-06-18 11:23:44 | SleepSense | INFO |   Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-18 11:23:44 | SleepSense | INFO |   Anomalous epochs: 3,572
+2026-06-18 11:23:44 | SleepSense | INFO |   Saved to: data\features
+2026-06-18 11:23:44 | SleepSense | INFO | ============================================================
+2026-06-18 11:24:20 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:24:20 | SleepSense | INFO |   SleepSense — End-to-End Pipeline
+2026-06-18 11:24:20 | SleepSense | INFO |   Mode: SYNTHETIC
+2026-06-18 11:24:20 | SleepSense | INFO | ============================================================
+2026-06-18 11:24:20 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:24:20 | SleepSense | INFO |   Stages 1-3: Data Loading & Feature Extraction
+2026-06-18 11:24:20 | SleepSense | INFO | ============================================================
+2026-06-18 11:24:20 | SleepSense | INFO | Loading existing features from data\features\all_subjects_features.parquet
+2026-06-18 11:24:20 | SleepSense | INFO | 
+Dataset ready: 8,000 epochs × 97 features
+2026-06-18 11:24:20 | SleepSense | INFO | Class distribution:
+severity
+None        2400
+Mild        2400
+Moderate    1600
+Severe      1600
+2026-06-18 11:24:20 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:24:20 | SleepSense | INFO |   Stage 4: Classification
+2026-06-18 11:24:20 | SleepSense | INFO | ============================================================
+2026-06-18 11:24:21 | SleepSense | INFO | Data split → Train: 6400 | Test: 1600 | Features: 97
+2026-06-18 11:24:23 | SleepSense | INFO | SMOTE: 6400 → 7680 samples | Class dist: [1920 1920 1920 1920]
+2026-06-18 11:24:23 | SleepSense | INFO | 
+Training LogisticRegression...
+2026-06-18 11:24:23 | SleepSense | ERROR | Failed to train LogisticRegression: LogisticRegression.__init__() got an unexpected keyword argument 'multi_class'
+2026-06-18 11:24:23 | SleepSense | INFO | 
+Training RandomForest...
+2026-06-18 11:24:24 | SleepSense | INFO | 
+[RandomForest] ROC-AUC: 1.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-18 11:24:24 | SleepSense | INFO | Saved RandomForest → models\saved\randomforest_model.pkl
+2026-06-18 11:24:24 | SleepSense | INFO | 
+Training XGBoost...
+2026-06-18 11:24:30 | SleepSense | INFO | 
+[XGBoost] ROC-AUC: 1.0000 | F1-macro: 1.0000 | Acc: 1.0000
+2026-06-18 11:24:30 | SleepSense | INFO | Saved XGBoost → models\saved\xgboost_model.pkl
+2026-06-18 11:24:30 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:24:30 | SleepSense | INFO |   Stage 5: Anomaly Detection
+2026-06-18 11:24:30 | SleepSense | INFO | ============================================================
+2026-06-18 11:24:30 | SleepSense | INFO | Anomaly detection on 8000 epochs × 96 features
+2026-06-18 11:24:30 | SleepSense | INFO | 
+--- Isolation Forest ---
+2026-06-18 11:24:31 | SleepSense | INFO | IsolationForest fitted on 8000 samples × 96 features
+2026-06-18 11:24:32 | SleepSense | INFO | IsolationForest saved → models\saved\isolation_forest.pkl
+2026-06-18 11:24:32 | SleepSense | INFO | 
+--- SpO2 Autoencoder ---
+2026-06-18 11:24:37 | SleepSense | INFO | [Autoencoder] Epoch 001/50 | Train: 0.79317 | Val: 0.61997
+2026-06-18 11:24:57 | SleepSense | INFO | [Autoencoder] Epoch 010/50 | Train: 0.47828 | Val: 0.46771
+2026-06-18 11:25:15 | SleepSense | INFO | [Autoencoder] Epoch 020/50 | Train: 0.43629 | Val: 0.42884
+2026-06-18 11:25:37 | SleepSense | INFO | [Autoencoder] Epoch 030/50 | Train: 0.42369 | Val: 0.42133
+2026-06-18 11:25:44 | SleepSense | INFO | [Autoencoder] Epoch 040/50 | Train: 0.40951 | Val: 0.40135
+2026-06-18 11:25:47 | SleepSense | INFO | [Autoencoder] Epoch 050/50 | Train: 0.40228 | Val: 0.39490
+2026-06-18 11:25:47 | SleepSense | INFO | [Autoencoder] Training done. Best val loss: 0.39479
+2026-06-18 11:25:47 | SleepSense | INFO | [Autoencoder] Threshold set at 95th percentile: 0.81740
+2026-06-18 11:25:47 | SleepSense | INFO | Autoencoder saved → models\saved\autoencoder.pt
+2026-06-18 11:25:47 | SleepSense | INFO | Anomaly Eval → Precision: 0.988 | Recall: 0.221 | F1: 0.361
+2026-06-18 11:25:47 | SleepSense | INFO | Anomaly Eval → Precision: 0.735 | Recall: 0.082 | F1: 0.148
+2026-06-18 11:25:47 | SleepSense | INFO | Anomaly Eval → Precision: 0.998 | Recall: 0.112 | F1: 0.201
+2026-06-18 11:25:47 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:25:47 | SleepSense | INFO |   Stage 6: Final Evaluation
+2026-06-18 11:25:47 | SleepSense | INFO | ============================================================
+2026-06-18 11:25:47 | SleepSense | INFO | 
+       Model  ROC-AUC (macro)  F1 (macro)  F1 (weighted)  Accuracy  F1-None  F1-Mild  F1-Moderate  F1-Severe
+RandomForest              1.0         1.0            1.0       1.0      1.0      1.0          1.0        1.0
+     XGBoost              1.0         1.0            1.0       1.0      1.0      1.0          1.0        1.0
+2026-06-18 11:25:47 | SleepSense | INFO | Results saved → models/results/
+2026-06-18 11:25:47 | SleepSense | INFO | ROC curves saved → models/results/roc_curves.html
+2026-06-18 11:25:47 | SleepSense | INFO | 
+============================================================
+2026-06-18 11:25:47 | SleepSense | INFO |   Pipeline Complete! Total time: 1.5 minutes
+2026-06-18 11:25:47 | SleepSense | INFO |   Results saved to: models/results/
+2026-06-18 11:25:47 | SleepSense | INFO |   Launch dashboard: streamlit run dashboard/app.py
+2026-06-18 11:25:47 | SleepSense | INFO | ============================================================
+
