@@ -1,0 +1,95 @@
+project:
+  name: SleepSense
+  seed: 42
+  version: "1.0.0"
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  features_data: "data/features"
+  labels_data: "data/labels"
+  models_saved: "models/saved"
+  models_results: "models/results"
+
+physionet:
+  base_url: "https://physionet.org/files/sleep-edfx/1.0.0"
+  cassette_dir: "sleep-cassette"
+  telemetry_dir: "sleep-telemetry"
+  # Start with 10 subjects for dev, increase to 78 for full run
+  max_subjects: 10
+  subject_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+signals:
+  target_channels:
+    - "EEG Fpz-Cz"
+    - "EEG Pz-Oz"
+    - "EOG horizontal"
+    - "Resp oro-nasal"
+    - "EMG submental"
+    - "Temp rectal"
+    - "Event marker"
+  spo2_channel: "SaO2"
+  airflow_channel: "Resp oro-nasal"
+  eeg_channels: ["EEG Fpz-Cz", "EEG Pz-Oz"]
+  sampling_rate: 100  # Hz — Sleep-EDF standard
+
+preprocessing:
+  epoch_duration: 30        # seconds — standard in sleep medicine
+  overlap: 0                # seconds overlap between epochs
+  artifact_threshold: 3.5   # z-score threshold for artifact rejection
+  interpolation_method: "linear"
+  min_valid_fraction: 0.7   # min fraction of valid samples per epoch
+  bandpass_low: 0.5         # Hz
+  bandpass_high: 45.0       # Hz
+  notch_freq: 50.0          # Hz (powerline noise — India/EU standard)
+
+features:
+  # Statistical
+  stat_features: ["mean", "std", "skewness", "kurtosis", "rms", "zcr",
+                  "p2p", "variance", "median", "iqr", "hjorth_mobility",
+                  "hjorth_complexity"]
+  # Frequency bands (Hz)
+  freq_bands:
+    delta: [0.5, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+  # SpO2 specific
+  spo2_features: ["mean_spo2", "min_spo2", "odi3", "odi4",
+                  "pct_below_90", "pct_below_95", "desaturation_count",
+                  "max_desaturation_drop", "avg_desaturation_duration"]
+  # HRV features
+  hrv_features: ["mean_rr", "sdnn", "rmssd", "pnn50", "lf_power",
+                 "hf_power", "lf_hf_ratio"]
+
+classification:
+  target: "severity"
+  classes: ["None", "Mild", "Moderate", "Severe"]
+  ahi_thresholds:          # AHI events/hour thresholds
+    none: [0, 5]
+    mild: [5, 15]
+    moderate: [15, 30]
+    severe: [30, 999]
+  test_size: 0.2
+  val_size: 0.1
+  cv_folds: 5
+  smote_strategy: "auto"
+  n_trials_optuna: 50      # HPO trials per model
+
+anomaly_detection:
+  contamination: 0.1        # expected fraction of anomalies
+  autoencoder_epochs: 50
+  autoencoder_batch_size: 64
+  autoencoder_lr: 0.001
+  anomaly_threshold_percentile: 95
+  spo2_drop_threshold: 4    # % SpO2 drop to flag as desaturation
+
+dashboard:
+  port: 8501
+  theme: "dark"
+  max_epochs_display: 1000
+
+logging:
+  level: "INFO"
+  log_file: "sleepsense.log"
